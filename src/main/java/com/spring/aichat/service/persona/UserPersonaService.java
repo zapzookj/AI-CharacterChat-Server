@@ -10,6 +10,7 @@ import com.spring.aichat.exception.BadRequestException;
 import com.spring.aichat.exception.BusinessException;
 import com.spring.aichat.exception.ErrorCode;
 import com.spring.aichat.exception.NotFoundException;
+import com.spring.aichat.security.PromptInjectionGuard;
 import com.spring.aichat.service.ugc.UgcModerationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -34,7 +35,8 @@ import java.util.List;
 public class UserPersonaService {
 
     private static final int NAME_MAX = 30;
-    private static final int TEXT_MAX = 1000;
+    /** 소개 상한 — 프롬프트 주입 절삭과 같은 값(저장은 되는데 주입 때 잘리는 불일치 방지). */
+    private static final int TEXT_MAX = PromptInjectionGuard.PERSONA_MAX_LENGTH;
     private static final int AGE_MAX = 120;
     private static final String DEFAULT_PROFILE_NAME = "주인공";
 

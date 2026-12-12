@@ -46,6 +46,15 @@ import java.util.regex.Pattern;
 @Slf4j
 public class PromptInjectionGuard {
 
+    /**
+     * 유저 페르소나 본문 상한(자).
+     *
+     * 저장 검증(프로필 소개·극장 아바타 페르소나)과 프롬프트 주입 직전 절삭이 **같은 값**을 봐야 한다.
+     * 예전에는 저장은 1000자(극장 3000자)까지 받고 주입 때 500자로 조용히 잘라서,
+     * 유저가 쓴 뒷부분이 스토리·극장 프롬프트에 들어가지 않았다. 상한을 바꿀 때는 이 값만 바꾼다.
+     */
+    public static final int PERSONA_MAX_LENGTH = 3000;
+
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     //  위험 패턴 정의
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -161,8 +170,9 @@ public class PromptInjectionGuard {
     public String sanitizePersona(String persona) {
         if (persona == null || persona.isBlank()) return "";
 
-        // 길이 제한 (500자 초과 → 절삭)
-        String trimmed = persona.length() > 500 ? persona.substring(0, 500) : persona;
+        // 길이 제한 (상한 초과 → 절삭). 저장 검증과 같은 상한이라 정상 경로에서는 잘리지 않는다.
+        String trimmed = persona.length() > PERSONA_MAX_LENGTH
+            ? persona.substring(0, PERSONA_MAX_LENGTH) : persona;
 
         String sanitized = trimmed;
 
