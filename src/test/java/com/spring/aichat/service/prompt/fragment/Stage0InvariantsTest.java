@@ -42,9 +42,13 @@ class Stage0InvariantsTest {
         assertTrue(id < label && label < emotion && emotion < cond, prompt);
     }
 
-    /** 0b 동결 시점 오라클 본문의 SHA-256(CR 제거 기준). 의도적으로 바꿀 때만 갱신한다. */
+    /**
+     * 0b 동결 시점 오라클 본문의 SHA-256(CR 제거 기준). 의도적으로 바꿀 때만 갱신한다.
+     * 2026-12-14 갱신(V1 한 줄): 공식 세계관 설정 본문 도입 — world.getDescription() → world.getPromptSetting().
+     *   입력 출처만 바꾼 것으로, 본문(lore)이 비면 출력은 바이트 동일하다. 현행 조립기도 같은 값을 읽는다.
+     */
     private static final Map<String, String> ORACLE_HASHES = Map.of(
-        "LegacyCharacterPromptAssembler.java", "ed112a634762bfc9d0ede8c69cbaa083d74f6ae493e9228175115dffd0d0f3f5",
+        "LegacyCharacterPromptAssembler.java", "13cf8918c35c836b640e31a4bd2cd3c5107d08ae8a60afce16eb32d567d9ea7a",
         "LegacyStoryDirectorPromptAssemblerV2.java", "fc629c0e39feeece16e4367dc61778773c7769ec972303ab576a99878a6fd7b6",
         "LegacyTheaterPromptAssembler.java", "98f9835511bba6419814051069c5124c2e3ca8f3ee59ebaf57f79165341ab098");
 

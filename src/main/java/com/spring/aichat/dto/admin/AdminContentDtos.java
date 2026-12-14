@@ -109,6 +109,7 @@ public final class AdminContentDtos {
         String displayName, String tagline, String description,
         String heroImageUrl, String thumbnailUrl, String openingNarration,
         String defaultBgm, String moodKeywords, boolean secretAllowed, int displayOrder,
+        String lore,
         java.util.List<String> bgmOptions
     ) {
         public static WorldDetail from(World w, boolean seedManaged, java.util.List<String> bgmOptions) {
@@ -117,6 +118,7 @@ public final class AdminContentDtos {
                 w.getDisplayName(), w.getTagline(), w.getDescription(),
                 w.getHeroImageUrl(), w.getThumbnailUrl(), w.getOpeningNarration(),
                 w.getDefaultBgm(), w.getMoodKeywords(), w.isSecretAllowed(), w.getDisplayOrder(),
+                w.getLore(),
                 bgmOptions);
         }
     }
@@ -125,12 +127,13 @@ public final class AdminContentDtos {
         String displayName, String tagline, String description,
         String heroImageUrl, String thumbnailUrl, String openingNarration,
         String defaultBgm, String moodKeywords, Boolean secretAllowed, Integer displayOrder,
+        String lore,
         String reason
     ) {
         public World.AdminContentEdit toEdit() {
             return new World.AdminContentEdit(displayName, tagline, description,
                 heroImageUrl, thumbnailUrl, openingNarration,
-                defaultBgm, moodKeywords, secretAllowed, displayOrder);
+                defaultBgm, moodKeywords, secretAllowed, displayOrder, lore);
         }
     }
 

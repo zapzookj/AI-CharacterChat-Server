@@ -67,7 +67,9 @@ public class AdminWorldService {
         }
         boolean seedManaged = findSeed(w.getId()).isPresent();
         if (!changed.isEmpty()) {
-            if (seedManaged) w.lockSeedFields(changed);
+            // lore는 시드에 없는 어드민 전용 필드 — 시더가 덮지 않으니 잠글 것이 없다(잠금 배지·되돌리기 대상에서 제외)
+            List<String> seedFields = changed.stream().filter(f -> !"lore".equals(f)).toList();
+            if (seedManaged && !seedFields.isEmpty()) w.lockSeedFields(seedFields);
             auditLogService.record(actor, "WORLD_EDIT", "WORLD", w.getId().name(),
                 AdminCharacterService.clip(String.format("fields=%s seedLocked=%s (사유: %s)",
                     changed, w.isSeedLocked(), req.reason())));

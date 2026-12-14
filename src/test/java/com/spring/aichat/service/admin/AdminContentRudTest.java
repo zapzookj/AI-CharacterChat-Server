@@ -106,7 +106,7 @@ class AdminContentRudTest {
     @DisplayName("세계관 편집: 무효 BGM은 아무 필드도 바꾸기 전에 거부")
     void worldInvalidBgmRejectedBeforeMutation() {
         World w = world(WorldId.values()[0]);
-        var edit = new World.AdminContentEdit("새 이름", null, null, null, null, null, "NOPE", null, null, null);
+        var edit = new World.AdminContentEdit("새 이름", null, null, null, null, null, "NOPE", null, null, null, null);
         assertThrows(IllegalArgumentException.class, () -> w.applyAdminEdit(edit));
         assertEquals("저택", w.getDisplayName());
     }
@@ -115,9 +115,36 @@ class AdminContentRudTest {
     @DisplayName("세계관 편집: 바뀐 필드만 보고")
     void worldEdit() {
         World w = world(WorldId.values()[0]);
-        var edit = new World.AdminContentEdit("저택", "새 태그", null, null, null, null, "TENSE", null, true, 1);
+        var edit = new World.AdminContentEdit("저택", "새 태그", null, null, null, null, "TENSE", null, true, 1, null);
         assertEquals(List.of("tagline", "defaultBgm", "secretAllowed"), w.applyAdminEdit(edit));
         assertTrue(w.isSecretAllowed());
+    }
+
+    @Test
+    @DisplayName("세계관 설정 본문: 비어 있으면 프롬프트용 설정문은 소개 그대로, 쓰면 빈 줄로 이어 붙는다")
+    void worldLorePromptSetting() {
+        World w = world(WorldId.values()[0]);
+        String before = w.getDescription();
+        assertEquals(before, w.getPromptSetting());
+
+        var edit = new World.AdminContentEdit(null, null, null, null, null, null, null, null, null, null, "  긴 설정 본문\n둘째 줄  ");
+        assertEquals(List.of("lore"), w.applyAdminEdit(edit));
+        assertEquals(before, w.getDescription());
+        assertEquals((before == null || before.isBlank() ? "" : before + "\n\n") + "긴 설정 본문\n둘째 줄", w.getPromptSetting());
+
+        // 공백만 넣으면 본문이 지워지고 프롬프트는 원래대로 돌아간다
+        var clear = new World.AdminContentEdit(null, null, null, null, null, null, null, null, null, null, "   ");
+        assertEquals(List.of("lore"), w.applyAdminEdit(clear));
+        assertEquals(before, w.getPromptSetting());
+    }
+
+    @Test
+    @DisplayName("세계관 설정 본문: 상한 초과는 거부")
+    void worldLoreTooLong() {
+        World w = world(WorldId.values()[0]);
+        var edit = new World.AdminContentEdit(null, null, null, null, null, null, null, null, null, null,
+            "가".repeat(World.LORE_MAX_LENGTH + 1));
+        assertThrows(IllegalArgumentException.class, () -> w.applyAdminEdit(edit));
     }
 
     // ━━━ 시더가 잠긴 행을 건너뛴다 ━━━

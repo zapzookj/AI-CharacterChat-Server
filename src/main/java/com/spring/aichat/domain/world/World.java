@@ -50,6 +50,14 @@ public class World {
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
+    /**
+     * [2026-12-14] 설정 본문 — 프롬프트에만 들어가는 긴 세계관 설정(로비·카드에는 노출하지 않는다).
+     * 어드민 전용 필드: 시드(application-worlds.yml)에 없고 시더·'시드로 되돌리기'가 건드리지 않는다.
+     * 비어 있으면 프롬프트는 이 필드가 생기기 전과 바이트 동일하다({@link #getPromptSetting()}).
+     */
+    @Column(name = "lore", columnDefinition = "TEXT")
+    private String lore;
+
     /** 세계관 선택 화면의 대표 배경 이미지 (전체 화면) */
     @Column(name = "hero_image_url", length = 500)
     private String heroImageUrl;
@@ -169,12 +177,27 @@ public class World {
 
     private static String nz(String s) { return s == null ? "" : s; }
 
+    /** 설정 본문 최대 길이 — UGC 세계관 lore 상한(WorldConceptStructuringService.LORE_MAX_LENGTH)과 같은 값. */
+    public static final int LORE_MAX_LENGTH = 5000;
+
+    /**
+     * 프롬프트에 넣는 세계관 설정문 — 소개(description) 뒤에 설정 본문(lore)을 빈 줄 하나로 잇는다.
+     * lore가 비면 description 그대로(null 포함)라, 본문을 쓰기 전에는 프롬프트가 한 글자도 달라지지 않는다.
+     * 자유 채팅·스토리·극장 조립기와 동결 오라클이 모두 이 값 하나를 읽는다.
+     */
+    public String getPromptSetting() {
+        if (lore == null || lore.isBlank()) return description;
+        String body = lore.strip();
+        return (description == null || description.isBlank()) ? body : description + "\n\n" + body;
+    }
+
     // ━━━ [2026-11-09 백오피스 콘텐츠 편집] 부분 갱신 — null 필드는 변경 없음 ━━━
 
     public record AdminContentEdit(
         String displayName, String tagline, String description,
         String heroImageUrl, String thumbnailUrl, String openingNarration,
-        String defaultBgm, String moodKeywords, Boolean secretAllowed, Integer displayOrder
+        String defaultBgm, String moodKeywords, Boolean secretAllowed, Integer displayOrder,
+        String lore
     ) {}
 
     /**
@@ -199,6 +222,7 @@ public class World {
         checkLen("heroImageUrl", e.heroImageUrl(), 500);
         checkLen("thumbnailUrl", e.thumbnailUrl(), 500);
         checkLen("moodKeywords", e.moodKeywords(), 200);
+        checkLen("lore", e.lore(), LORE_MAX_LENGTH);
 
         displayName = edit(changed, "displayName", displayName, e.displayName());
         tagline = edit(changed, "tagline", tagline, e.tagline());
@@ -208,6 +232,7 @@ public class World {
         openingNarration = edit(changed, "openingNarration", openingNarration, e.openingNarration());
         defaultBgm = edit(changed, "defaultBgm", defaultBgm, bgm);
         moodKeywords = edit(changed, "moodKeywords", moodKeywords, e.moodKeywords());
+        lore = edit(changed, "lore", lore, e.lore());
         if (e.secretAllowed() != null && e.secretAllowed() != secretAllowed) {
             secretAllowed = e.secretAllowed();
             changed.add("secretAllowed");

@@ -589,7 +589,7 @@ public class CharacterPromptAssembler {
 
             """.formatted(
                     world.getDisplayName(),
-                    defaultIfBlank(world.getDescription(), "(no extended description)"),
+                    defaultIfBlank(world.getPromptSetting(), "(no extended description)"),
                     defaultIfBlank(world.getMoodKeywords(), "(no mood keywords)")
                 )).orElse("");
         } else if (ugcWorld != null) {

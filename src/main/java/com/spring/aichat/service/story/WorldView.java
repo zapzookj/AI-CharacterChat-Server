@@ -79,7 +79,7 @@ public record WorldView(
 
     /** 설정 본문 — 공식 description / UGC lore(유저 생성 텍스트 — 프롬프트 주입 시 캡슐화 필수). */
     public String description() {
-        return isUgc() ? ugc.getLore() : official.getDescription();
+        return isUgc() ? ugc.getLore() : official.getPromptSetting();
     }
 
     public String moodKeywords() {
