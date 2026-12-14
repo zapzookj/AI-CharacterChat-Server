@@ -564,19 +564,20 @@ public class ChatRoom {
      * [docs/73 §B-5 있었던 일로] 가정이 끝난 시점의 장소·시간을 본편에 옮긴다. 본편 방에만 호출한다.
      * 날짜는 뒤로 가지 않는다(가정 방은 본편 날짜에서 출발하므로 같거나 크다).
      */
+    // sim은 Hibernate 프록시일 수 있다 — 필드를 직접 읽으면 null이 온다(2026-12-15 실측: 부모 비교가 항상 실패). 반드시 getter로 읽는다.
     public void applyCanonStageFrom(ChatRoom sim) {
         requireStory();
-        if (isSimulation() || sim == null || !sim.isSimulation() || !this.id.equals(sim.simParentRoomId)) {
+        if (isSimulation() || sim == null || !sim.isSimulation() || !this.id.equals(sim.getSimParentRoomId())) {
             throw new IllegalArgumentException("applyCanonStageFrom: 이 방에서 갈라 낸 가정 방만");
         }
-        this.currentUserLocationKey = sim.currentUserLocationKey;
-        if (sim.currentDay != null && (this.currentDay == null || sim.currentDay >= this.currentDay)) {
-            this.currentDay = sim.currentDay;
+        this.currentUserLocationKey = sim.getCurrentUserLocationKey();
+        if (sim.getCurrentDay() != null && (this.currentDay == null || sim.getCurrentDay() >= this.currentDay)) {
+            this.currentDay = sim.getCurrentDay();
         }
-        if (sim.currentDayPart != null) this.currentDayPart = sim.currentDayPart;
-        this.currentDynamicLocationName = sim.currentDynamicLocationName;
-        this.currentDynamicCanonicalKey = sim.currentDynamicCanonicalKey;
-        this.currentDynamicBgUrl = sim.currentDynamicBgUrl;
+        if (sim.getCurrentDayPart() != null) this.currentDayPart = sim.getCurrentDayPart();
+        this.currentDynamicLocationName = sim.getCurrentDynamicLocationName();
+        this.currentDynamicCanonicalKey = sim.getCurrentDynamicCanonicalKey();
+        this.currentDynamicBgUrl = sim.getCurrentDynamicBgUrl();
         this.lastActiveAt = LocalDateTime.now();
     }
 

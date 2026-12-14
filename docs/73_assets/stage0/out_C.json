@@ -1,0 +1,433 @@
+{
+ "case": "C",
+ "req": {
+  "inputMode": "FREE",
+  "freeText": "지금 로제타에게 좋아한다고 말해 버린다면",
+  "freeAnchor": "HERE",
+  "freeQuestion": "로제타는 받아줄까?",
+  "playMode": "WATCH",
+  "standInTone": "BOLD"
+ },
+ "start": {
+  "status": 200,
+  "body": {
+   "simId": 5,
+   "parentRoomId": 10,
+   "simRoomId": 32,
+   "status": "ACTIVE",
+   "inputMode": "FREE",
+   "playMode": "WATCH",
+   "standInTone": "BOLD",
+   "premiseText": "지금 로제타에게 좋아한다고 말해 버린다면",
+   "question": "로제타는 받아줄까?",
+   "answers": [],
+   "bet": null,
+   "turn": 0,
+   "maxTurns": 8,
+   "act": 1,
+   "closing": false,
+   "needsOpening": false,
+   "canonEligible": true,
+   "canonBlockedReason": null,
+   "placeName": "아카데미 정원",
+   "specialId": null,
+   "imagined": false,
+   "dial": null,
+   "result": null,
+   "createdAt": "2026-12-15T04:33:44.082056",
+   "endedAt": null
+  }
+ },
+ "turns": [
+  {
+   "me": "...그 소녀의 심장 박동이 아직도 귓가에 남아 있군. 좋아한다는 그 말, 내가 이해할 수 있도록 다시 한 번 말해 봐라.",
+   "reply": {
+    "roomId": 32,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "분수대 너머, 수풀 그늘 아래에서 작은 숨소리가 멎는다. 달빛 속에 붉은 망토가 힘없이 늘어져 있고, 로제타가 그 자리에 얼어붙은 채 서 있다. 지팡이를 쥔 손끝이 눈에 띄게 떨린다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 도망치려는 듯 한 발 물러났다가, 그의 시선에 붙들려 멈춘다. 웃음을 지어 보려 하지만 비대칭 미소는 입꼬리에서 무너진다. 머리카락을 감던 손가락은 어느새 망토 자락을 꽉 움켜쥐고 있다.",
+      "dialogue": "으...에...? 자, 잠깐... 내, 내가 언제 좋아한다고... 아, 아니! 그건, 그러니까...!",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 숨을 한 번 삼키고 환영으로 표정을 덮으려 손을 든다. 그러나 마법은 일어나지 않는다. 손바닥이 허공에서 머뭇거리다 천천히 내려온다.",
+      "dialogue": "후, 후훗~ 이 로제타 님께서 너 같은 사람을...? 잘못 들은 거잖아? ...그, 그렇지만 말이야. 만약에, 정말 만약에 그랬다면... 너는 어쩔 건데. 또 그 무서운 눈으로 나를 볼 거야?",
+      "emotion": "SHY",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "분수의 물소리만이 두 사람 사이를 채운다. 그녀는 답을 기다리며 눈을 맞추지 못한 채 지팡이를 꼭 끌어안는다. 이해할 수 없다는 그의 요구 앞에서, 그녀 자신도 이 감정의 이름을 알지 못한다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [
+     "두려워할 필요 없다. 다만 진심인지 알고 싶을 뿐이다.",
+     "말하기 싫다면 억지로 묻지 않겠다.",
+     "...대답을 기다리겠다."
+    ],
+    "hasInnerThought": false,
+    "assistantLogId": "6b2044af1b5d320092b6a5c4",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "intimacy": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "잘못 들은 게 아니다. 그 말을 한 순간부터 너는 도망칠 수 없게 됐다. 이제 와서 웃어넘길 생각이라면, 그 떨리는 손부터 진정시켜라.",
+   "reply": {
+    "roomId": 32,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "분수의 물소리가 한 박자 늦게 귓가로 돌아온다. 천유성의 목소리는 높지 않았지만, 정원의 공기가 그 말 아래 낮게 눌려 앉는다. 로제타의 어깨가 움찔 떨리고, 지팡이를 끌어안은 팔에 힘이 들어간다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 반사적으로 입을 열었다가 닫는다. 도발할 말은 수십 가지나 떠올랐을 텐데, 어느 것도 입 밖으로 나오지 못한다. 루비색 눈동자가 달빛 아래서 불안하게 흔들린다.",
+      "dialogue": "도, 도망칠 수 없게 됐다니... 그, 그런 말을 아무렇지 않게 하면 어떡해~ 후, 후훗... 이 로제타 님이, 누구한테 명령을...!",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "천유성의 시선이 떨리는 손끝으로 내려가자, 그녀는 황급히 손을 망토 속에 감춘다. 하지만 숨기려 할수록 지팡이 끝이 달그락 소리를 낸다. 이내 그녀는 포기한 듯 작게 숨을 내쉰다.",
+      "dialogue": "...떨리는 거, 안 떨리게 하면 되잖아. 그, 그치만... 네가 그렇게 쳐다보면 되는 것도 안 된단 말이야. 으...",
+      "emotion": "SHY",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 머뭇거리다 한 걸음, 아주 조금만 그에게 다가온다. 도망치지 않겠다는 것인지, 도망칠 수 없다는 말을 받아들인 것인지는 본인도 모르는 눈치다. 시선은 여전히 그의 가슴께에 머문다.",
+      "dialogue": "...하나만 약속해. 나를 겁주려고 하는 말이 아니라면, 다시는 그렇게 죽일 것 같은 눈으론 보지 마. 그러면... 내가 한 말, 그냥 잘못 들은 게 아니라는 걸로 해 줄 수도 있으니까.",
+      "emotion": "PLEADING",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [
+     "...알겠다. 네 앞에서는 살기를 거두지.",
+     "약속하지 않는다. 대신 네 말이 진심인지 끝까지 지켜보겠다.",
+     "*말없이 손을 뻗어 떨리는 그녀의 지팡이 끝을 잡는다.*"
+    ],
+    "hasInnerThought": true,
+    "assistantLogId": "6b2044c51b5d320092b6a5c6",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "affection": 1,
+       "dependency": 1,
+       "trust": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "떨림을 멈추지 못하는 건 네 몫이다. 대신 도망치지 않겠다는 것만 증명해라. 그 자리에서 한 걸음이라도 물러나면, 그땐 네 감정이 진짜인지 내가 직접 확인하겠다.",
+   "reply": {
+    "roomId": 32,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "분수의 물줄기가 달빛에 부서지는 소리만이 정원을 채운다. 천유성의 말은 명령도 위협도 아닌, 사실을 통보하는 어조였다. 그 무게 앞에서 로제타의 발끝이 땅에 박힌 듯 굳는다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 물러나려던 뒤꿈치를 간신히 멈춘다. 망토 자락을 쥔 손이 하얗게 질리고, 루비색 눈동자에는 공포와 오기가 뒤섞여 일렁인다. 입꼬리가 올라가려다 떨리며 다시 내려앉는다.",
+      "dialogue": "확, 확인이라니... 그게 무슨 소리야. 누가 물러난다고 했어~? 이 로제타 님은... 한 번도, 도망친 적 없거든...!",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "바람이 불어 금빛 웨이브 머리카락이 흩날린다. 로제타는 눈을 질끈 감았다가 천천히 뜨며, 한 발 앞으로 내딛지도 뒤로 빼지도 않은 채 그 자리를 지킨다. 지팡이를 쥔 손의 떨림은 여전하지만, 그녀는 그것을 숨기지 않는다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 올려다보지 못하고 그의 가슴께에 시선을 고정한 채 작게 말한다. 목소리는 가늘지만, 이번에는 환영으로 덮지 않은 맨 얼굴이다. 귀 끝이 달빛 아래서도 붉게 물들어 있다.",
+      "dialogue": "...봐, 안 물러났잖아. 떨리는 건... 어쩔 수 없는 거고. 그러니까 확인한다는 말, 너무 무섭게는 하지 마. ...천유성.",
+      "emotion": "SHY",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [
+     "그 자리를 지킨 것은 인정한다. 한 걸음, 내가 다가가겠다.",
+     "떨림이 멎을 때까지 기다리겠다. 서두를 필요는 없다.",
+     "...그 말, 진심인지 이제 내가 확인하겠다."
+    ],
+    "hasInnerThought": false,
+    "assistantLogId": "6b2044d81b5d320092b6a5c8",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "intimacy": 1,
+       "affection": 2,
+       "dependency": 1,
+       "trust": 1
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "view": {
+  "simId": 5,
+  "parentRoomId": 10,
+  "simRoomId": 32,
+  "status": "ACTIVE",
+  "inputMode": "FREE",
+  "playMode": "WATCH",
+  "standInTone": "BOLD",
+  "premiseText": "지금 로제타에게 좋아한다고 말해 버린다면",
+  "question": "로제타는 받아줄까?",
+  "answers": [],
+  "bet": null,
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": true,
+  "canonBlockedReason": null,
+  "placeName": "아카데미 정원",
+  "specialId": null,
+  "imagined": false,
+  "dial": null,
+  "result": null,
+  "createdAt": "2026-12-15T04:33:44.082056",
+  "endedAt": null
+ },
+ "roomInfo": {
+  "roomId": 32,
+  "worldId": "FANTASY_ACADEMY",
+  "worldDisplayName": "판타지 아카데미",
+  "userPersona": "강자 지존 천무성의 투신, 그의 아들. 세계의 균열이라고 불릴 정도로 날 때부터 천지가 흔들렸다. 최강이 되기 위한 모든 재능의 집대성, 투신은 아이를 6살의 나이에 세계에서 가장 위험한 지역인 그림자 군도의 심층부에 내던졌다. 그는 그 곳에서 성장하여, 다시 세상으로 올라온다.",
+  "userNickname": "천유성",
+  "currentUserLocationKey": "GARDEN_OF_ACADEMY",
+  "currentUserLocationDisplayName": "아카데미 정원",
+  "currentDay": 1,
+  "currentDayPart": "NIGHT",
+  "currentBgmMode": "TENSE",
+  "currentDynamicLocationName": "아카데미 정원",
+  "currentDynamicBgUrl": null,
+  "topicConcluded": false,
+  "secretModeActive": false,
+  "endingReached": false,
+  "endingType": null,
+  "endingTitle": null,
+  "endingEligible": false,
+  "heroines": [
+   {
+    "characterId": 6,
+    "name": "로제타",
+    "slug": "rosetta",
+    "defaultOutfit": "DAILY",
+    "profileImageUrl": "https://assets.lucid-chat.com/characters/rosetta/thumbnail.png",
+    "defaultImageUrl": null,
+    "statIntimacy": 7,
+    "statAffection": 3,
+    "statDependency": 13,
+    "statPlayfulness": -26,
+    "statTrust": 4,
+    "statLust": null,
+    "statCorruption": null,
+    "statObsession": null,
+    "statusLevel": "STRANGER",
+    "dynamicRelationTag": "낯선 사람",
+    "characterThought": "단순한 무력자가 아니라 죽음 그 자체를 걸치고 있는 괴물. 하지만 그 압도적인 힘에 왠지 모를 갈증과 호기심이 생겨버렸다.",
+    "thoughtUnlocked": true,
+    "lastSpokenAt": "2026-12-15T04:34:48.637668"
+   }
+  ],
+  "presences": [
+   {
+    "characterId": 6,
+    "currentLocationKey": "GARDEN_OF_ACADEMY",
+    "currentLocationDisplayName": "아카데미 정원",
+    "lastMovedAt": "2026-12-15T04:33:44.07152"
+   }
+  ],
+  "unreadNotificationCount": 0,
+  "simulation": {
+   "simId": 5,
+   "parentRoomId": 10,
+   "simRoomId": 32,
+   "status": "ACTIVE",
+   "inputMode": "FREE",
+   "playMode": "WATCH",
+   "standInTone": "BOLD",
+   "premiseText": "지금 로제타에게 좋아한다고 말해 버린다면",
+   "question": "로제타는 받아줄까?",
+   "answers": [],
+   "bet": null,
+   "turn": 3,
+   "maxTurns": 8,
+   "act": 2,
+   "closing": false,
+   "needsOpening": false,
+   "canonEligible": true,
+   "canonBlockedReason": null,
+   "placeName": "아카데미 정원",
+   "specialId": null,
+   "imagined": false,
+   "dial": null,
+   "result": null,
+   "createdAt": "2026-12-15T04:33:44.082056",
+   "endedAt": null
+  }
+ },
+ "end": {
+  "simId": 5,
+  "parentRoomId": 10,
+  "simRoomId": 32,
+  "status": "ENDED",
+  "inputMode": "FREE",
+  "playMode": "WATCH",
+  "standInTone": "BOLD",
+  "premiseText": "지금 로제타에게 좋아한다고 말해 버린다면",
+  "question": "로제타는 받아줄까?",
+  "answers": [],
+  "bet": null,
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": true,
+  "canonBlockedReason": null,
+  "placeName": "아카데미 정원",
+  "specialId": null,
+  "imagined": false,
+  "dial": null,
+  "result": {
+   "title": "로제타, 고백에 맞서 자리를 지키다",
+   "answer": "기록상 로제타는 쉽게 받아주지 않지만, 도망치지 않고 그 자리에 남는다.",
+   "evidence": "분수의 물줄기가 달빛에 부서지는 소리만이 정원을 채운다. 천유성의 말은 명령도 위협도 아닌, 사실을 통보하는 어조였다. 그 무게 앞에서 로제타의 발끝이 땅에 박힌 듯 굳는다. 그녀",
+   "betHit": null,
+   "dreamLine": "꿈에서 나는 떨리는 지팡이를 쥔 채 끝내 물러서지 않았던 그 밤의 달빛을 보았다.",
+   "statMoves": [
+    {
+     "label": "친밀",
+     "from": 5,
+     "to": 7
+    },
+    {
+     "label": "호감",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "label": "의존",
+     "from": 11,
+     "to": 13
+    },
+    {
+     "label": "신뢰",
+     "from": 2,
+     "to": 4
+    }
+   ]
+  },
+  "createdAt": "2026-12-15T04:33:44.082056",
+  "endedAt": "2026-12-15T04:34:50.5031722"
+ },
+ "resolve": 200,
+ "ms": 66649
+}

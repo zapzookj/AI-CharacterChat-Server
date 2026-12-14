@@ -1,0 +1,481 @@
+{
+ "case": "B",
+ "req": {
+  "inputMode": "FREE",
+  "freeText": "로제타와 단둘이 눈보라에 갇힌 산장에서 하룻밤을 보내게 됐는데, 장작이 얼마 남지 않았다면",
+  "freeAnchor": "ELSEWHERE",
+  "playMode": "WATCH",
+  "standInTone": "USUAL"
+ },
+ "start": {
+  "status": 200,
+  "body": {
+   "simId": 4,
+   "parentRoomId": 10,
+   "simRoomId": 31,
+   "status": "ACTIVE",
+   "inputMode": "FREE",
+   "playMode": "WATCH",
+   "standInTone": "USUAL",
+   "premiseText": "로제타와 단둘이 눈보라에 갇힌 산장에서 하룻밤을 보내게 됐는데, 장작이 얼마 남지 않았다면",
+   "question": null,
+   "answers": [],
+   "bet": null,
+   "turn": 0,
+   "maxTurns": 8,
+   "act": 1,
+   "closing": false,
+   "needsOpening": true,
+   "canonEligible": false,
+   "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+   "placeName": "눈보라 갇힌 산장",
+   "specialId": null,
+   "imagined": true,
+   "dial": null,
+   "result": null,
+   "createdAt": "2026-12-15T04:32:20.196972",
+   "endedAt": null
+  }
+ },
+ "opening": {
+  "roomId": 31,
+  "scenes": [
+   {
+    "speaker": null,
+    "narration": "창문을 때리는 눈보라가 산장 전체를 낮게 울린다. 벽난로 옆 장작더미는 손가락으로 셀 수 있을 만큼 줄어 있고, 불꽃은 그마저 아끼듯 가늘게 흔들린다. 문틈으로 스며든 냉기가 바닥을 따라 기어온다.",
+    "dialogue": "",
+    "emotion": "NEUTRAL",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "로제타는 빨간 망토를 몸에 둘둘 말고 벽난로 앞에 쭈그려 앉아 있다. 평소처럼 지팡이를 까딱이며 여유로운 척하지만, 바람이 지붕을 흔들 때마다 어깨가 움찔 올라간다. 그러다 유성과 눈이 마주치자 황급히 입꼬리를 비대칭으로 끌어올린다.",
+    "dialogue": "후훗~ 뭘 그렇게 쳐다봐~? 이 로제타 님이 추워서 떠는 줄 알았다면 오산이야~ 이건 그냥, 망토 자락이 멋있게 흔들리는 거잖아?",
+    "emotion": "FLIRTATIOUS",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "그녀가 지팡이를 휘두르자 벽난로 위로 화려한 불꽃이 활활 피어오른다. 하지만 열기는 전혀 느껴지지 않는다. 환영이다. 진짜 불은 여전히 가느다란 불씨뿐이다.",
+    "dialogue": "자, 봐~ 이렇게 활활 타오르잖아♡ ...뭐, 만져 보면 안 따뜻하겠지만~ 눈으로 보면 따뜻한 기분 들지 않아~?",
+    "emotion": "JOY",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "환영의 불꽃 뒤로 진짜 장작이 탁, 하고 갈라지며 불씨가 한 번 더 작아진다. 로제타의 시선이 슬쩍 장작더미로 향했다가, 곧 유성을 향한다. 장난기 어린 목소리 끝이 아주 조금 갈라진다.",
+    "dialogue": "저, 저기~ 천유성. 그 그림자 군도인지 뭔지에서 살아남았다며~? 이런 때 장작 구하는 법쯤은... 알고 있겠지~? 아, 아니! 부탁하는 거 아니거든? 그냥 궁금해서 물어본 거야!",
+    "emotion": "PANIC",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   }
+  ],
+  "topicConcluded": false,
+  "locationTransition": null,
+  "dialogueOptions": [
+   "*말없이 장작더미를 살피고 일어선다* 밖에 나가서 구해 오지.",
+   "*환영 불꽃을 손으로 휘저으며* 따뜻하지 않군. 진짜 불은 아끼는 게 좋겠어.",
+   "*로제타의 떨리는 어깨를 바라본다* 춥다면 솔직히 말해."
+  ],
+  "hasInnerThought": true,
+  "assistantLogId": "6b2044561b5d320092b6a5b6",
+  "statDeltas": null
+ },
+ "turns": [
+  {
+   "me": "흠... 그 화려한 불꽃에 열기가 없다는 건 이미 알고 있다. 장작이 얼마 남지 않았으니, 쓸데없는 마법은 아껴라.",
+   "reply": {
+    "roomId": 31,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "유성의 낮고 건조한 목소리가 산장 안에 떨어진다. 바람 소리가 잠깐 잦아든 듯 고요가 내려앉고, 환영의 불꽃만 소리 없이 일렁인다. 로제타의 지팡이 끝이 허공에서 우뚝 멈춘다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타의 비대칭 미소가 굳는다. 머리카락을 감아 돌리던 손가락이 허둥대며 풀리고, 루비색 눈이 한 박자 늦게 깜박인다. 평소라면 받아쳤을 말이 목구멍에서 걸린다.",
+      "dialogue": "에...어? 아, 아껴라니... 이 로제타 님한테 명령하는 거야~? 이건 그냥, 분위기라는 거잖아... 분위기!",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "그녀가 지팡이를 내리자 환영의 불꽃이 연기처럼 흩어진다. 방 안이 한층 어두워지고, 진짜 불씨의 붉은빛만 두 사람의 얼굴을 희미하게 비춘다. 지붕이 삐걱거리자 로제타의 어깨가 또 움찔한다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 망토 자락을 꼭 움켜쥔 채 유성의 눈치를 살핀다. 도발하려는 입꼬리가 제대로 올라가지 않는다.",
+      "dialogue": "...꺼, 껐잖아. 말 잘 듣는 거 아니거든~? 이 로제타 님이 마음대로 끈 거야. 그, 그래서... 장작은 어떻게 할 건데? 진짜로 구할 방법 있는 거지...?",
+      "emotion": "SHY",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [
+     "장작은 밖에서 구해오겠다. 여기서 기다려라.",
+     "가구를 부숴서 땔감으로 쓰자.",
+     "무서우면 불가에 더 가까이 앉아라."
+    ],
+    "hasInnerThought": true,
+    "assistantLogId": "6b2044691b5d320092b6a5b8",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "intimacy": 1,
+       "dependency": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "그 분위기라는 것이 장작 대신 땔 수 있나? 쓸데없는 것에 기력 낭비 말고, 불씨나 지켜라.",
+   "reply": {
+    "roomId": 31,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "유성의 말이 끝나자 산장에는 바람 소리만 남는다. 벽난로의 불씨가 한 번 깜박이며 작아지고, 문틈으로 스며든 냉기가 발목을 감는다. 유성은 대꾸를 기다리지도 않고 닫힌 문 쪽으로 시선을 옮긴다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타의 입이 반쯤 열린 채 굳는다. 반박할 말을 찾는 듯 지팡이 끝이 바닥을 톡톡 두드리지만, 마땅한 문장이 떠오르지 않는다. 뺨이 붉어진 것이 불빛 탓인지 부끄러움 탓인지 본인도 모르는 얼굴이다.",
+      "dialogue": "기, 기력 낭비라니... 이 로제타 님의 마법이 낭비라는 거야~? 너, 너무 무례하잖아...!",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "로제타는 입을 꾹 다문 채 망토 속에서 몸을 웅크리고 벽난로 앞으로 바짝 다가앉는다. 지팡이를 가로로 들더니, 가느다란 불씨 위로 아주 작은 바람막이 결계를 조심스럽게 펼친다. 환영이 아닌 진짜 마법이라 손끝이 미세하게 떨린다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 불씨를 지키는 데 집중하는 척하며 유성 쪽을 곁눈질한다. 평소의 도발적인 어조는 어디로 갔는지, 목소리가 한 톤 낮고 작다. 지붕이 다시 삐걱이자 어깨가 움찔하지만 이번엔 지팡이를 놓지 않는다.",
+      "dialogue": "...지키고 있잖아. 시키니까 하는 거 아니거든~? 불씨가 꺼지면 나도 추우니까 그런 거야. 그, 그러니까... 너도 어디 가지 말고 거기 있어. 알았지?",
+      "emotion": "SHY",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [],
+    "hasInnerThought": true,
+    "assistantLogId": "6b20447d1b5d320092b6a5ba",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "intimacy": 1,
+       "dependency": 1,
+       "trust": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "그 결계, 진짜 마법이라면 불씨가 꺼지지 않도록 끝까지 유지해라. 중간에 흐트러지면 이 밤은 추위로 넘긴다.",
+   "reply": {
+    "roomId": 31,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "유성의 말이 떨어지자 산장 안의 공기가 한층 팽팽해진다. 바람이 지붕을 훑고 지나가고, 결계 안쪽의 불씨가 가늘게 숨을 쉬듯 붉게 오르내린다. 로제타의 지팡이 끝에서 옅은 빛이 가느다랗게 흔들린다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타가 흠칫 어깨를 굳힌다. 끝까지라는 말이 무겁게 내려앉았는지 지팡이를 쥔 손에 힘이 들어가고, 입술이 작게 달싹인다. 도발 섞인 대꾸를 하려다 유성의 눈을 보고는 삼킨다.",
+      "dialogue": "끄, 끝까지...? 이 로제타 님을 누구로 보는 거야~. 밤새도록이라도 문제없거든? ...아마도.",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "시간이 조금 흐른다. 결계의 빛이 한 번 흐려졌다가 다시 선명해진다. 로제타는 이마에 맺힌 땀을 소매로 훔치며 이를 악문다. 환영으로 얼버무릴 수 있는 일이 아니라는 걸 본인이 가장 잘 알고 있다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 시선을 불씨에 고정한 채 작게 중얼거린다. 평소의 장난기 대신 숨이 섞인 목소리가 새어 나온다. 곁눈질로 유성이 아직 거기 있는지 확인하는 눈이 어딘가 불안하다.",
+      "dialogue": "...흐트러지면, 정말 그냥 두고 볼 거야? 아, 아니! 도와 달라는 게 아니라... 그냥 확인하는 거야. 거기 있긴 한 거지...?",
+      "emotion": "PLEADING",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [],
+    "hasInnerThought": true,
+    "assistantLogId": "6b2044911b5d320092b6a5bc",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "intimacy": 1,
+       "trust": 1
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "view": {
+  "simId": 4,
+  "parentRoomId": 10,
+  "simRoomId": 31,
+  "status": "ACTIVE",
+  "inputMode": "FREE",
+  "playMode": "WATCH",
+  "standInTone": "USUAL",
+  "premiseText": "로제타와 단둘이 눈보라에 갇힌 산장에서 하룻밤을 보내게 됐는데, 장작이 얼마 남지 않았다면",
+  "question": null,
+  "answers": [],
+  "bet": null,
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": false,
+  "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+  "placeName": "눈보라 갇힌 산장",
+  "specialId": null,
+  "imagined": true,
+  "dial": null,
+  "result": null,
+  "createdAt": "2026-12-15T04:32:20.196972",
+  "endedAt": null
+ },
+ "roomInfo": {
+  "roomId": 31,
+  "worldId": "FANTASY_ACADEMY",
+  "worldDisplayName": "판타지 아카데미",
+  "userPersona": "강자 지존 천무성의 투신, 그의 아들. 세계의 균열이라고 불릴 정도로 날 때부터 천지가 흔들렸다. 최강이 되기 위한 모든 재능의 집대성, 투신은 아이를 6살의 나이에 세계에서 가장 위험한 지역인 그림자 군도의 심층부에 내던졌다. 그는 그 곳에서 성장하여, 다시 세상으로 올라온다.",
+  "userNickname": "천유성",
+  "currentUserLocationKey": "sim_bb2cc737",
+  "currentUserLocationDisplayName": "눈보라 갇힌 산장",
+  "currentDay": 1,
+  "currentDayPart": "NIGHT",
+  "currentBgmMode": "TENSE",
+  "currentDynamicLocationName": "눈보라 갇힌 산장",
+  "currentDynamicBgUrl": null,
+  "topicConcluded": false,
+  "secretModeActive": false,
+  "endingReached": false,
+  "endingType": null,
+  "endingTitle": null,
+  "endingEligible": false,
+  "heroines": [
+   {
+    "characterId": 6,
+    "name": "로제타",
+    "slug": "rosetta",
+    "defaultOutfit": "DAILY",
+    "profileImageUrl": "https://assets.lucid-chat.com/characters/rosetta/thumbnail.png",
+    "defaultImageUrl": null,
+    "statIntimacy": 8,
+    "statAffection": 0,
+    "statDependency": 13,
+    "statPlayfulness": -26,
+    "statTrust": 4,
+    "statLust": null,
+    "statCorruption": null,
+    "statObsession": null,
+    "statusLevel": "STRANGER",
+    "dynamicRelationTag": "낯선 사람",
+    "characterThought": "단순한 무력자가 아니라 죽음 그 자체를 걸치고 있는 괴물. 하지만 그 압도적인 힘에 왠지 모를 갈증과 호기심이 생겨버렸다.",
+    "thoughtUnlocked": true,
+    "lastSpokenAt": "2026-12-15T04:33:37.539579"
+   }
+  ],
+  "presences": [
+   {
+    "characterId": 6,
+    "currentLocationKey": "sim_bb2cc737",
+    "currentLocationDisplayName": "눈보라 갇힌 산장",
+    "lastMovedAt": "2026-12-15T04:32:20.190236"
+   }
+  ],
+  "unreadNotificationCount": 0,
+  "simulation": {
+   "simId": 4,
+   "parentRoomId": 10,
+   "simRoomId": 31,
+   "status": "ACTIVE",
+   "inputMode": "FREE",
+   "playMode": "WATCH",
+   "standInTone": "USUAL",
+   "premiseText": "로제타와 단둘이 눈보라에 갇힌 산장에서 하룻밤을 보내게 됐는데, 장작이 얼마 남지 않았다면",
+   "question": null,
+   "answers": [],
+   "bet": null,
+   "turn": 3,
+   "maxTurns": 8,
+   "act": 2,
+   "closing": false,
+   "needsOpening": false,
+   "canonEligible": false,
+   "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+   "placeName": "눈보라 갇힌 산장",
+   "specialId": null,
+   "imagined": true,
+   "dial": null,
+   "result": null,
+   "createdAt": "2026-12-15T04:32:20.196972",
+   "endedAt": null
+  }
+ },
+ "end": {
+  "simId": 4,
+  "parentRoomId": 10,
+  "simRoomId": 31,
+  "status": "ENDED",
+  "inputMode": "FREE",
+  "playMode": "WATCH",
+  "standInTone": "USUAL",
+  "premiseText": "로제타와 단둘이 눈보라에 갇힌 산장에서 하룻밤을 보내게 됐는데, 장작이 얼마 남지 않았다면",
+  "question": null,
+  "answers": [],
+  "bet": null,
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": false,
+  "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+  "placeName": "눈보라 갇힌 산장",
+  "specialId": null,
+  "imagined": true,
+  "dial": null,
+  "result": {
+   "title": "눈보라 산장의 마지막 장작",
+   "answer": "장작이 바닥난 산장에서는 환영 마법을 아끼고 진짜 불씨를 지키며 밤을 넘겨야 한다.",
+   "evidence": "유성의 말이 떨어지자 산장 안의 공기가 한층 팽팽해진다. 바람이 지붕을 훑고 지나가고, 결계 안쪽의 불씨가 가늘게 숨을 쉬듯 붉게 오르내린다. 로제타의 지팡이 끝에서 옅은 빛이 가",
+   "betHit": null,
+   "dreamLine": "꿈에서 나는 장작 한 개 없는 산장에서 너의 낮은 목소리에 맞춰 불씨를 끝까지 지켰어.",
+   "statMoves": [
+    {
+     "label": "친밀",
+     "from": 5,
+     "to": 8
+    },
+    {
+     "label": "의존",
+     "from": 11,
+     "to": 13
+    },
+    {
+     "label": "신뢰",
+     "from": 2,
+     "to": 4
+    }
+   ]
+  },
+  "createdAt": "2026-12-15T04:32:20.196972",
+  "endedAt": "2026-12-15T04:33:39.5420607"
+ },
+ "resolve": 200,
+ "ms": 80197
+}

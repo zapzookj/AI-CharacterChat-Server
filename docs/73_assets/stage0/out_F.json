@@ -1,0 +1,471 @@
+{
+ "case": "F",
+ "req": {
+  "inputMode": "FREE",
+  "freeText": "좀비",
+  "freeAnchor": "ELSEWHERE",
+  "playMode": "WATCH",
+  "standInTone": "USUAL"
+ },
+ "start": {
+  "status": 200,
+  "body": {
+   "simId": 8,
+   "parentRoomId": 10,
+   "simRoomId": 35,
+   "status": "ACTIVE",
+   "inputMode": "FREE",
+   "playMode": "WATCH",
+   "standInTone": "USUAL",
+   "premiseText": "좀비",
+   "question": null,
+   "answers": [],
+   "bet": null,
+   "turn": 0,
+   "maxTurns": 8,
+   "act": 1,
+   "closing": false,
+   "needsOpening": true,
+   "canonEligible": false,
+   "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+   "placeName": "도심 거리",
+   "specialId": null,
+   "imagined": true,
+   "dial": null,
+   "result": null,
+   "createdAt": "2026-12-15T04:37:41.24387",
+   "endedAt": null
+  }
+ },
+ "opening": {
+  "roomId": 35,
+  "scenes": [
+   {
+    "speaker": null,
+    "narration": "밤의 도심 거리. 부서진 가로등이 깜빡이며 갈라진 석재 길 위에 불규칙한 빛을 흩뿌린다. 멀리서 질질 끌리는 발소리와 낮고 갈라진 신음이 안개처럼 번져 온다. 버려진 마차와 깨진 상점 유리 사이로, 무언가가 천천히 움직이고 있다.",
+    "dialogue": "",
+    "emotion": "NEUTRAL",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "로제타는 지팡이를 쥔 채 유성의 곁에서 한 걸음 떨어져 서 있다. 입꼬리는 여느 때처럼 비대칭으로 올라가 있지만, 망토 자락을 쥔 손끝이 미세하게 굳어 있다. 그녀는 일부러 어깨를 으쓱하며 어둠 속을 곁눈질한다.",
+    "dialogue": "후훗~ 이게 뭐야, 이 로제타 님이 준비한 환영 연극도 아닌데 분위기 한번 제대로네~ 천유성, 설마 쫄았어~?",
+    "emotion": "FLIRTATIOUS",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": null,
+    "narration": "안개 속에서 그림자 하나가 비틀거리며 가로등 아래로 들어선다. 찢긴 학생 제복, 초점 없는 눈. 한 명이 아니다. 골목마다 뒤틀린 형체들이 고개를 들고 두 사람 쪽으로 방향을 튼다.",
+    "dialogue": "",
+    "emotion": "NEUTRAL",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "그녀가 지팡이 끝으로 허공에 환영의 문양을 그리려다, 신음이 가까워지자 손이 멈칫한다. 목소리는 여전히 가볍지만 반 박자 늦고, 어느새 유성의 소매 쪽으로 반 걸음 가까워져 있다.",
+    "dialogue": "어, 어머나~ 저런 건 이 로제타 님이 한 방에... 아니, 잠깐. 너~ 먼저 앞에 서 봐. 구, 구경해 줄 테니까~ 알았지? ♡",
+    "emotion": "PANIC",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   }
+  ],
+  "topicConcluded": false,
+  "locationTransition": null,
+  "dialogueOptions": [
+   "*말없이 앞으로 나서 좀비들을 마주 본다*",
+   "로제타, 손이 떨리고 있는데?",
+   "*로제타를 뒤로 물리고 주변 지형을 살핀다*"
+  ],
+  "hasInnerThought": true,
+  "assistantLogId": "6b2045951b5d320092b6a5d7",
+  "statDeltas": null
+ },
+ "turns": [
+  {
+   "me": "쫄 이유가 없다. 저것들이 뭐든, 다가오는 순간 베어 넘기면 될 일이다. 로제타, 네 지팡이는 뒤로 물려라.",
+   "reply": {
+    "roomId": 35,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "유성의 목소리는 낮고 평평했다. 떨림도, 허세도 없었다. 그저 이미 정해진 결과를 읽어 주는 사람의 어조였다. 가로등 불빛이 한 번 깜빡이는 사이, 거리의 공기가 묘하게 무거워진다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타의 입꼬리가 반사적으로 올라가려다 어정쩡하게 멈춘다. 머리카락을 감아 돌리려던 약지가 허공에서 굳는다. 명령받는 일에 익숙하지 않은 그녀가, 반박할 말을 찾다가 찾지 못한다.",
+      "dialogue": "뭐, 뭐어~? 이 로제타 님한테 명령하는 거야~? 건방지게... 후, 훗... 으...?",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "선두의 좀비가 쓰러진 마차를 넘어 달려든다. 유성이 검을 뽑았는지조차 알아채기 전에, 은빛 궤적이 한 줄 그어지고 형체가 둘로 갈라져 석재 바닥에 무너진다. 뒤따르던 두 구가 같은 길을 밟았다. 소리는 짧았고, 이후의 정적은 더 길었다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타는 지팡이를 가슴께로 끌어안은 채 눈을 크게 뜨고 있었다. 루비색 눈동자에 가로등 빛이 흔들린다. 자신이 유성의 등 뒤로 한 걸음 더 붙어 서 있다는 것도 모르는 얼굴이다.",
+      "dialogue": "뭐야... 저, 저거... 그냥 걸어가듯이... 아, 아니! 별것 아니네~ 이 정도는 이 로제타 님도 할 수 있었거든? 정말이야...!",
+      "emotion": "FRIGHTENED",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [],
+    "hasInnerThought": true,
+    "assistantLogId": "6b2045a91b5d320092b6a5d9",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "dependency": 1,
+       "trust": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "말이 많군. 지팡이를 내려라, 로제타. 이 정도 어둠에 기대 떠드는 놈들은 오래 살지 못한다.",
+   "reply": {
+    "roomId": 35,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "가로등이 한 번 더 깜빡인다. 쓰러진 형체들 너머, 안개 속에서 더 많은 그림자가 일어서고 있다. 유성의 말은 경고라기보다 판결처럼 거리에 가라앉는다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타의 어깨가 움찔 떨린다. 가슴께로 끌어안았던 지팡이가 천천히 아래로 내려간다. 반박하려고 입술이 열렸다가, 소리 없이 다시 닫힌다. 자신이 시키는 대로 하고 있다는 걸 뒤늦게 깨달은 얼굴이다.",
+      "dialogue": "으...? 누, 누가 떠들었다고 그래~ 이건 그냥, 그, 분위기를 띄워 준 거잖아~ ...내리면 되잖아, 내리면!",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "왼쪽 골목에서 좀비 두 구가 동시에 튀어나온다. 유성은 돌아보지도 않고 한 걸음만 옮긴다. 은빛이 가로로 스치고, 두 형체는 무릎부터 꺾여 바닥을 구른다. 로제타의 빨간 망토 끝에 마른 먼지가 훅 끼친다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타는 숨을 삼킨 채 유성의 등만 바라본다. 허세를 덮어쓸 환영 문양도 그리지 못한 채, 지팡이를 쥔 손만 하얗게 질려 있다. 이윽고 아주 작은 목소리가 새어 나온다.",
+      "dialogue": "...저기, 천유성. 이 로제타 님이 뒤는 봐 줄게~ 그러니까... 너무 멀리 가진 마. 알았지...?",
+      "emotion": "FRIGHTENED",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [],
+    "hasInnerThought": false,
+    "assistantLogId": "6b2045bb1b5d320092b6a5db",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "dependency": 1,
+       "trust": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "그만 떠들고, 뒤에서 놈들 수나 세어라. 앞은 내가 맡는다.",
+   "reply": {
+    "roomId": 35,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "가로등이 마지막 불꽃처럼 한 번 크게 깜빡이고, 안개 속에서 일어서는 그림자들의 윤곽이 또렷해진다. 유성의 말은 짧았지만 거리 위의 역할을 정확히 갈라 놓았다. 앞은 그의 몫이고, 뒤는 그녀의 몫이다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타는 입술을 달싹이다 꾹 다문다. 평소라면 되받아쳤을 말이지만, 이번에는 '세어라'라는 한마디가 이상하게 숨통을 틔워 준다. 그녀는 지팡이를 고쳐 쥐고 고개를 돌려 어둠 쪽을 노려본다.",
+      "dialogue": "흥~ 누, 누가 시킨다고 하는 건 아니거든? 이 로제타 님이 심심해서 세 주는 거야~ ...좌, 좌측 골목에 셋! 아니, 넷...!",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "뒤편 부서진 상점 안쪽에서 유리 조각을 밟는 소리가 난다. 앞에서는 은빛이 연이어 그어지며 쓰러지는 소리가 규칙적으로 이어진다. 두 개의 리듬 사이에서 거리의 신음이 조금씩 줄어든다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀의 목소리가 점점 또렷해진다. 떨림은 남아 있지만 세는 숫자만큼은 정확하다. 문득 그녀가 한 번 더 고개를 돌려 유성의 등을 보고는, 들릴락 말락 덧붙인다.",
+      "dialogue": "뒤쪽 상점 안에 둘 더! 오른쪽 마차 뒤는... 하나, 기어 오고 있어~ 천유성, 나 제대로 하고 있잖아? ...그치?",
+      "emotion": "PLEADING",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [],
+    "hasInnerThought": true,
+    "assistantLogId": "6b2045ce1b5d320092b6a5dd",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "dependency": 1,
+       "trust": 1
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "view": {
+  "simId": 8,
+  "parentRoomId": 10,
+  "simRoomId": 35,
+  "status": "ACTIVE",
+  "inputMode": "FREE",
+  "playMode": "WATCH",
+  "standInTone": "USUAL",
+  "premiseText": "좀비",
+  "question": null,
+  "answers": [],
+  "bet": null,
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": false,
+  "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+  "placeName": "도심 거리",
+  "specialId": null,
+  "imagined": true,
+  "dial": null,
+  "result": null,
+  "createdAt": "2026-12-15T04:37:41.24387",
+  "endedAt": null
+ },
+ "roomInfo": {
+  "roomId": 35,
+  "worldId": "FANTASY_ACADEMY",
+  "worldDisplayName": "판타지 아카데미",
+  "userPersona": "강자 지존 천무성의 투신, 그의 아들. 세계의 균열이라고 불릴 정도로 날 때부터 천지가 흔들렸다. 최강이 되기 위한 모든 재능의 집대성, 투신은 아이를 6살의 나이에 세계에서 가장 위험한 지역인 그림자 군도의 심층부에 내던졌다. 그는 그 곳에서 성장하여, 다시 세상으로 올라온다.",
+  "userNickname": "천유성",
+  "currentUserLocationKey": "sim_a0a47651",
+  "currentUserLocationDisplayName": "도심 거리",
+  "currentDay": 1,
+  "currentDayPart": "NIGHT",
+  "currentBgmMode": "TENSE",
+  "currentDynamicLocationName": "도심 거리",
+  "currentDynamicBgUrl": null,
+  "topicConcluded": false,
+  "secretModeActive": false,
+  "endingReached": false,
+  "endingType": null,
+  "endingTitle": null,
+  "endingEligible": false,
+  "heroines": [
+   {
+    "characterId": 6,
+    "name": "로제타",
+    "slug": "rosetta",
+    "defaultOutfit": "DAILY",
+    "profileImageUrl": "https://assets.lucid-chat.com/characters/rosetta/thumbnail.png",
+    "defaultImageUrl": null,
+    "statIntimacy": 5,
+    "statAffection": 0,
+    "statDependency": 14,
+    "statPlayfulness": -26,
+    "statTrust": 5,
+    "statLust": null,
+    "statCorruption": null,
+    "statObsession": null,
+    "statusLevel": "STRANGER",
+    "dynamicRelationTag": "낯선 사람",
+    "characterThought": "단순한 무력자가 아니라 죽음 그 자체를 걸치고 있는 괴물. 하지만 그 압도적인 힘에 왠지 모를 갈증과 호기심이 생겨버렸다.",
+    "thoughtUnlocked": true,
+    "lastSpokenAt": "2026-12-15T04:38:54.126482"
+   }
+  ],
+  "presences": [
+   {
+    "characterId": 6,
+    "currentLocationKey": "sim_a0a47651",
+    "currentLocationDisplayName": "도심 거리",
+    "lastMovedAt": "2026-12-15T04:37:41.233335"
+   }
+  ],
+  "unreadNotificationCount": 0,
+  "simulation": {
+   "simId": 8,
+   "parentRoomId": 10,
+   "simRoomId": 35,
+   "status": "ACTIVE",
+   "inputMode": "FREE",
+   "playMode": "WATCH",
+   "standInTone": "USUAL",
+   "premiseText": "좀비",
+   "question": null,
+   "answers": [],
+   "bet": null,
+   "turn": 3,
+   "maxTurns": 8,
+   "act": 2,
+   "closing": false,
+   "needsOpening": false,
+   "canonEligible": false,
+   "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+   "placeName": "도심 거리",
+   "specialId": null,
+   "imagined": true,
+   "dial": null,
+   "result": null,
+   "createdAt": "2026-12-15T04:37:41.24387",
+   "endedAt": null
+  }
+ },
+ "end": {
+  "simId": 8,
+  "parentRoomId": 10,
+  "simRoomId": 35,
+  "status": "ENDED",
+  "inputMode": "FREE",
+  "playMode": "WATCH",
+  "standInTone": "USUAL",
+  "premiseText": "좀비",
+  "question": null,
+  "answers": [],
+  "bet": null,
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": false,
+  "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+  "placeName": "도심 거리",
+  "specialId": null,
+  "imagined": true,
+  "dial": null,
+  "result": {
+   "title": "좀비가 덮친 밤의 거리",
+   "answer": "이 가정에서 드러난 것: 유성이 앞을 맡고 로제타가 뒤를 세며 좀비 무리를 상대한다.",
+   "evidence": "가로등이 마지막 불꽃처럼 한 번 크게 깜빡이고, 안개 속에서 일어서는 그림자들의 윤곽이 또렷해진다. 유성의 말은 짧았지만 거리 위의 역할을 정확히 갈라 놓았다. 앞은 그의 몫이고,",
+   "betHit": null,
+   "dreamLine": "꿈에서 가로등 아래 그림자들이 일어서던 밤, 그가 앞을 맡고 내가 뒤를 셌어.",
+   "statMoves": [
+    {
+     "label": "의존",
+     "from": 11,
+     "to": 14
+    },
+    {
+     "label": "신뢰",
+     "from": 2,
+     "to": 5
+    }
+   ]
+  },
+  "createdAt": "2026-12-15T04:37:41.24387",
+  "endedAt": "2026-12-15T04:38:56.0457264"
+ },
+ "resolve": 200,
+ "ms": 75760
+}

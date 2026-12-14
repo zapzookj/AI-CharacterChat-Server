@@ -1,0 +1,543 @@
+{
+ "case": "A",
+ "req": {
+  "inputMode": "CARD",
+  "where": {
+   "kind": "SPECIAL",
+   "text": "무인도에 단둘이 표류했는데",
+   "placeName": "무인도 해변",
+   "specialId": "ISLAND"
+  },
+  "twist": {
+   "kind": "DIAL",
+   "text": "로제타가 나에게만 의지할 수밖에 없다면",
+   "axis": "DEPENDENCE",
+   "value": 90
+  },
+  "question": {
+   "text": "먼저 약한 소리를 하는 건 누구일까?",
+   "answers": [
+    "로제타",
+    "나",
+    "둘 다 아니다"
+   ]
+  },
+  "playMode": "WATCH",
+  "standInTone": "USUAL",
+  "bet": "로제타"
+ },
+ "start": {
+  "status": 200,
+  "body": {
+   "simId": 3,
+   "parentRoomId": 10,
+   "simRoomId": 30,
+   "status": "ACTIVE",
+   "inputMode": "CARD",
+   "playMode": "WATCH",
+   "standInTone": "USUAL",
+   "premiseText": "만약에, 로제타와 무인도에 단둘이 표류한다면 — 로제타가 나에게만 의지할 수밖에 없다면",
+   "question": "먼저 약한 소리를 하는 건 누구일까?",
+   "answers": [
+    "로제타",
+    "나",
+    "둘 다 아니다"
+   ],
+   "bet": "로제타",
+   "turn": 0,
+   "maxTurns": 8,
+   "act": 1,
+   "closing": false,
+   "needsOpening": true,
+   "canonEligible": false,
+   "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+   "placeName": "무인도 해변",
+   "specialId": "ISLAND",
+   "imagined": false,
+   "dial": {
+    "label": "의존",
+    "from": 11,
+    "to": 90
+   },
+   "result": null,
+   "createdAt": "2026-12-15T04:30:58.38564",
+   "endedAt": null
+  }
+ },
+ "opening": {
+  "roomId": 30,
+  "scenes": [
+   {
+    "speaker": null,
+    "narration": "파도가 밀려왔다 물러나는 소리만 이어지는 무인도의 밤 해변. 부서진 나뭇조각과 젖은 해초가 모래 위에 흩어져 있고, 멀리 수평선 위로 달이 창백하게 걸려 있다. 표류의 흔적처럼 찢어진 빨간 망토 자락이 바닷물에 반쯤 잠겨 흔들린다.",
+    "dialogue": "",
+    "emotion": "NEUTRAL",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "로제타는 지팡이를 꽉 쥔 채 모래 위에 앉아 있다. 평소처럼 비대칭 미소를 지어 보이려 하지만 입꼬리가 자꾸 떨려 제대로 올라가지 않는다. 환영 마법으로 망토를 화려하게 덧씌워 보려다, 마력이 흔들려 금세 흩어지고 만다.",
+    "dialogue": "후, 후훗~ 이 정도 일로 이 로제타 님이 당황할 것 같아~? 잠깐 쉬는 거잖아, 쉬는 거~...",
+    "emotion": "NEUTRAL",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": null,
+    "narration": "어둠 속 숲 쪽에서 나뭇가지가 부러지는 소리가 짧게 울린다. 로제타의 어깨가 움찔 튀어 오르고, 그녀는 저도 모르게 유성 쪽으로 몇 뼘 가까이 몸을 붙인다.",
+    "dialogue": "",
+    "emotion": "NEUTRAL",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "그녀는 가까워진 걸 들켰다는 듯 화들짝 물러나려다, 결국 소매 끝을 아주 살짝 붙든 채 멈춘다. 루비색 눈동자가 곁눈으로 유성의 반응을 살핀다.",
+    "dialogue": "아, 아니! 이건 그냥... 모래가 미끄러워서 그런 거고~! 천유성, 너 어차피 강하잖아? 그, 그러니까 이 로제타 님을 지키는 영광 정도는... 줘도 되는데~? ...어디 가지 마, 알았지?",
+    "emotion": "PANIC",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   }
+  ],
+  "topicConcluded": false,
+  "locationTransition": null,
+  "dialogueOptions": [
+   "*말없이 숲 쪽을 한 번 살핀 뒤 모닥불을 피울 장작을 모은다*",
+   "\"무서우면 무섭다고 해.\"",
+   "*소매를 붙잡힌 채 가만히 있는다*"
+  ],
+  "hasInnerThought": true,
+  "assistantLogId": "6b2044021b5d320092b6a5af",
+  "statDeltas": [
+   {
+    "characterId": 6,
+    "characterName": "로제타",
+    "changes": {
+     "trust": 1
+    }
+   }
+  ]
+ },
+ "turns": [
+  {
+   "me": "숲에서 난 소리다. 겁이 나면 내 옆에서 떨어지지 마라. 그 정도는 허락해 주지.",
+   "reply": {
+    "roomId": 30,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "유성의 낮고 무심한 목소리가 파도 소리 위에 내려앉는다. 숲 쪽 어둠은 여전히 고요하고, 달빛만이 모래 위로 두 사람의 그림자를 길게 늘어뜨린다. 소매를 쥔 로제타의 손가락이 우뚝 굳는다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "허락이라는 말에 로제타의 눈이 휘둥그레진다. 평소라면 곧장 받아쳤을 말인데, 혀끝에서 말이 제대로 굴러가지 않는다. 그녀는 입술을 달싹이다 애써 고개를 쳐든다.",
+      "dialogue": "허, 허락~? 지금 이 로제타 님한테 허락해 준다고 한 거야~? 건방지게... 누, 누가 겁이 난다고 했어! 그냥... 그냥 네가 불쌍해 보여서 옆에 있어 주는 거잖아?",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "다시 한 번 숲에서 바스락 소리가 난다. 이번에는 더 가깝다. 로제타는 비명을 삼키듯 숨을 들이켜고, 소매를 쥐던 손이 어느새 유성의 팔 전체를 붙들고 있다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 자신이 한 행동을 깨닫고도 손을 놓지 못한다. 지팡이 끝이 달달 떨리며 모래를 긁는다. 목소리는 작아졌지만, 그래도 끝까지 허세의 꼬리를 붙잡는다.",
+      "dialogue": "이, 이건 그냥 환영 마법 연습이야... 떨리는 척하는 거라고~ 후, 후훗... ...저기, 천유성. 진짜 아무것도 없는 거지? 응?",
+      "emotion": "FRIGHTENED",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [],
+    "hasInnerThought": false,
+    "assistantLogId": "6b2044151b5d320092b6a5b1",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "dependency": 1,
+       "trust": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "흠... 그렇게 붙들고 있으면 움직이기 힘들다. 떨고 싶으면 떨어라. 다만 내 팔은 놓지 마라.",
+   "reply": {
+    "roomId": 30,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "유성의 말은 명령처럼 건조했지만, 팔을 빼내려는 기색은 어디에도 없다. 숲 어둠을 향한 그의 시선이 한 번 느리게 훑고 지나간다. 파도가 물러난 자리에 젖은 모래가 달빛을 얇게 반사한다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타의 숨이 멈춘다. 놓지 말라는 말이 허락이 아니라 요구로 들려서, 오히려 붙들고 있던 손에서 힘을 뺄 수 없게 된다. 루비색 눈동자가 흔들리며 유성의 옆얼굴을 올려다본다.",
+      "dialogue": "떠, 떨고 싶다니~! 누가 떤다고 했어! ...그, 그리고 놓지 말라니, 이 로제타 님한테 명령하는 거야~? 건방져...",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "숲에서 또 한 번 바스락 소리가 난다. 이번에는 작은 무언가가 낙엽 사이를 달아나는 듯한 가벼운 기척이다. 유성은 미동도 하지 않은 채 소리가 멀어지는 방향을 가만히 듣고 있다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타는 소리가 멀어지는 걸 알아채고도 팔을 놓지 않는다. 대신 이마를 유성의 팔뚝 쪽으로 슬쩍 기울이고, 머리카락 한 가닥을 약지에 감았다 푼다. 목소리는 이제 허세가 거의 다 벗겨진 채 작게 가라앉아 있다.",
+      "dialogue": "...그래도 이 로제타 님이 놓지 말라는 말은 들어줄게~ 특별히, 딱 오늘만이야. ...그러니까 너도, 어디 가지 마.",
+      "emotion": "SHY",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [
+     "숲의 소리는 작은 짐승이었다. 불을 피울 준비를 하자.",
+     "밤이 깊었다. 오늘은 여기서 쉬어라.",
+     "무서운 건 부끄러운 일이 아니다."
+    ],
+    "hasInnerThought": true,
+    "assistantLogId": "6b2044291b5d320092b6a5b3",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "affection": 1,
+       "dependency": 1,
+       "trust": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "명령이 아니다. 네가 놓지 못하는 것뿐이지. 소리는 멀어졌으니 떨 이유도 사라졌을 터, 그 손이나 거두고 숨부터 골라라.",
+   "reply": {
+    "roomId": 30,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "파도가 한 번 더 밀려왔다 물러난다. 숲 쪽에서 들리던 기척은 완전히 사라지고, 남은 것은 젖은 모래 위의 달빛과 두 사람 사이의 어색한 정적뿐이다. 유성의 팔에 매달린 로제타의 손가락은 여전히 펴지지 않는다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "정곡을 찔린 로제타의 얼굴이 순식간에 달아오른다. 그녀는 손을 떼려 하지만, 막상 놓으려니 손끝이 말을 듣지 않는다. 루비색 눈이 사정없이 흔들린다.",
+      "dialogue": "누, 누가 못 놓는다는 거야~! 이 로제타 님이 마음만 먹으면 당장... 당장도 놓을 수 있거든?! 으...",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 숨을 들이켜 보지만 호흡이 고르지 않다. 천천히, 아주 천천히 손가락 하나씩이 소매에서 풀려 나간다. 완전히 떨어지자 허전한 손을 가슴께로 끌어당겨 지팡이를 도로 움켜쥔다.",
+      "dialogue": "자, 봐~ 놓았잖아? 별거 아니라니까... 숨도 이렇게 멀쩡하고, 후, 후우... 하아...",
+      "emotion": "SHY",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "하지만 손을 거둔 지 몇 초도 지나지 않아, 그녀의 시선이 어두운 숲과 유성의 옆모습 사이를 불안하게 오간다. 몸은 어느새 아까보다 반 뼘 더 가까이 붙어 있다. 목소리가 모기만 해진다.",
+      "dialogue": "...근데 천유성. 손은 놓았지만, 옆에서 떨어지라는 건 아니었지~? ...그건 허락 안 했거든.",
+      "emotion": "PLEADING",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [
+     "...옆에 있는 건 허락하지. 대신 조용히 해라.",
+     "모닥불부터 피우자. 어둠이 싫다면 불이 필요하겠지.",
+     "*말없이 숲 쪽을 계속 응시한다*"
+    ],
+    "hasInnerThought": true,
+    "assistantLogId": "6b20443d1b5d320092b6a5b5",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "affection": 1
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "view": {
+  "simId": 3,
+  "parentRoomId": 10,
+  "simRoomId": 30,
+  "status": "ACTIVE",
+  "inputMode": "CARD",
+  "playMode": "WATCH",
+  "standInTone": "USUAL",
+  "premiseText": "만약에, 로제타와 무인도에 단둘이 표류한다면 — 로제타가 나에게만 의지할 수밖에 없다면",
+  "question": "먼저 약한 소리를 하는 건 누구일까?",
+  "answers": [
+   "로제타",
+   "나",
+   "둘 다 아니다"
+  ],
+  "bet": "로제타",
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": false,
+  "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+  "placeName": "무인도 해변",
+  "specialId": "ISLAND",
+  "imagined": false,
+  "dial": {
+   "label": "의존",
+   "from": 11,
+   "to": 90
+  },
+  "result": null,
+  "createdAt": "2026-12-15T04:30:58.38564",
+  "endedAt": null
+ },
+ "roomInfo": {
+  "roomId": 30,
+  "worldId": "FANTASY_ACADEMY",
+  "worldDisplayName": "판타지 아카데미",
+  "userPersona": "강자 지존 천무성의 투신, 그의 아들. 세계의 균열이라고 불릴 정도로 날 때부터 천지가 흔들렸다. 최강이 되기 위한 모든 재능의 집대성, 투신은 아이를 6살의 나이에 세계에서 가장 위험한 지역인 그림자 군도의 심층부에 내던졌다. 그는 그 곳에서 성장하여, 다시 세상으로 올라온다.",
+  "userNickname": "천유성",
+  "currentUserLocationKey": "sim_5825f7d6",
+  "currentUserLocationDisplayName": "무인도 해변",
+  "currentDay": 1,
+  "currentDayPart": "NIGHT",
+  "currentBgmMode": "TENSE",
+  "currentDynamicLocationName": "무인도 해변",
+  "currentDynamicBgUrl": null,
+  "topicConcluded": false,
+  "secretModeActive": false,
+  "endingReached": false,
+  "endingType": null,
+  "endingTitle": null,
+  "endingEligible": false,
+  "heroines": [
+   {
+    "characterId": 6,
+    "name": "로제타",
+    "slug": "rosetta",
+    "defaultOutfit": "DAILY",
+    "profileImageUrl": "https://assets.lucid-chat.com/characters/rosetta/thumbnail.png",
+    "defaultImageUrl": null,
+    "statIntimacy": 5,
+    "statAffection": 2,
+    "statDependency": 92,
+    "statPlayfulness": -26,
+    "statTrust": 5,
+    "statLust": null,
+    "statCorruption": null,
+    "statObsession": null,
+    "statusLevel": "STRANGER",
+    "dynamicRelationTag": "낯선 사람",
+    "characterThought": "단순한 무력자가 아니라 죽음 그 자체를 걸치고 있는 괴물. 하지만 그 압도적인 힘에 왠지 모를 갈증과 호기심이 생겨버렸다.",
+    "thoughtUnlocked": true,
+    "lastSpokenAt": "2026-12-15T04:32:13.279389"
+   }
+  ],
+  "presences": [
+   {
+    "characterId": 6,
+    "currentLocationKey": "sim_5825f7d6",
+    "currentLocationDisplayName": "무인도 해변",
+    "lastMovedAt": "2026-12-15T04:30:58.369049"
+   }
+  ],
+  "unreadNotificationCount": 0,
+  "simulation": {
+   "simId": 3,
+   "parentRoomId": 10,
+   "simRoomId": 30,
+   "status": "ACTIVE",
+   "inputMode": "CARD",
+   "playMode": "WATCH",
+   "standInTone": "USUAL",
+   "premiseText": "만약에, 로제타와 무인도에 단둘이 표류한다면 — 로제타가 나에게만 의지할 수밖에 없다면",
+   "question": "먼저 약한 소리를 하는 건 누구일까?",
+   "answers": [
+    "로제타",
+    "나",
+    "둘 다 아니다"
+   ],
+   "bet": "로제타",
+   "turn": 3,
+   "maxTurns": 8,
+   "act": 2,
+   "closing": false,
+   "needsOpening": false,
+   "canonEligible": false,
+   "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+   "placeName": "무인도 해변",
+   "specialId": "ISLAND",
+   "imagined": false,
+   "dial": {
+    "label": "의존",
+    "from": 11,
+    "to": 90
+   },
+   "result": null,
+   "createdAt": "2026-12-15T04:30:58.38564",
+   "endedAt": null
+  }
+ },
+ "end": {
+  "simId": 3,
+  "parentRoomId": 10,
+  "simRoomId": 30,
+  "status": "ENDED",
+  "inputMode": "CARD",
+  "playMode": "WATCH",
+  "standInTone": "USUAL",
+  "premiseText": "만약에, 로제타와 무인도에 단둘이 표류한다면 — 로제타가 나에게만 의지할 수밖에 없다면",
+  "question": "먼저 약한 소리를 하는 건 누구일까?",
+  "answers": [
+   "로제타",
+   "나",
+   "둘 다 아니다"
+  ],
+  "bet": "로제타",
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": false,
+  "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+  "placeName": "무인도 해변",
+  "specialId": "ISLAND",
+  "imagined": false,
+  "dial": {
+   "label": "의존",
+   "from": 11,
+   "to": 90
+  },
+  "result": {
+   "title": "무인도의 밤, 먼저 흔들린 쪽",
+   "answer": "먼저 약한 소리를 한 쪽은 로제타다. 떨지 않는다고 우기면서도 팔을 붙들고 놓지 못한다.",
+   "evidence": "파도가 한 번 더 밀려왔다 물러난다. 숲 쪽에서 들리던 기척은 완전히 사라지고, 남은 것은 젖은 모래 위의 달빛과 두 사람 사이의 어색한 정적뿐이다. 유성의 팔에 매달린 로제타의",
+   "betHit": true,
+   "dreamLine": "꿈에서 나는 떨리는 손으로 그의 팔을 붙잡고 있었고, 놓으라는 말에도 쉽게 놓지 못했다.",
+   "statMoves": [
+    {
+     "label": "호감",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "label": "의존",
+     "from": 90,
+     "to": 92
+    },
+    {
+     "label": "신뢰",
+     "from": 2,
+     "to": 5
+    }
+   ]
+  },
+  "createdAt": "2026-12-15T04:30:58.38564",
+  "endedAt": "2026-12-15T04:32:15.162545"
+ },
+ "resolve": 200,
+ "ms": 77042
+}

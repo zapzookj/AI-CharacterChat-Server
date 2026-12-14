@@ -1,0 +1,499 @@
+{
+ "case": "E",
+ "req": {
+  "inputMode": "FREE",
+  "freeText": "우리가 현대 한국의 평범한 고등학생이고 로제타가 내 짝꿍인데, 시험 전날 교실에 둘만 남았다면",
+  "freeAnchor": "ELSEWHERE",
+  "freeQuestion": "누가 먼저 집에 가자고 할까?",
+  "playMode": "WATCH",
+  "standInTone": "USUAL"
+ },
+ "start": {
+  "status": 200,
+  "body": {
+   "simId": 7,
+   "parentRoomId": 10,
+   "simRoomId": 34,
+   "status": "ACTIVE",
+   "inputMode": "FREE",
+   "playMode": "WATCH",
+   "standInTone": "USUAL",
+   "premiseText": "우리가 현대 한국의 평범한 고등학생이고 로제타가 내 짝꿍인데, 시험 전날 교실에 둘만 남았다면",
+   "question": "누가 먼저 집에 가자고 할까?",
+   "answers": [],
+   "bet": null,
+   "turn": 0,
+   "maxTurns": 8,
+   "act": 1,
+   "closing": false,
+   "needsOpening": true,
+   "canonEligible": false,
+   "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+   "placeName": "교실",
+   "specialId": null,
+   "imagined": true,
+   "dial": null,
+   "result": null,
+   "createdAt": "2026-12-15T04:36:20.804585",
+   "endedAt": null
+  }
+ },
+ "opening": {
+  "roomId": 34,
+  "scenes": [
+   {
+    "speaker": null,
+    "narration": "시험 전날 밤, 텅 빈 교실. 형광등 하나만 켜져 있고, 창밖에는 가로등 불빛이 번져 있다. 칠판 위 시계는 어느새 밤 아홉 시를 넘겼고, 책상 위에는 펼쳐진 문제집과 식어 버린 캔커피가 놓여 있다.",
+    "dialogue": "",
+    "emotion": "NEUTRAL",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "옆자리의 로제타는 턱을 괴고 문제집을 펜 끝으로 톡톡 두드리고 있다. 교복 재킷 소매가 헐렁하게 늘어져 손등을 덮었다. 공부하는 척하지만 시선은 슬금슬금 천유성 쪽으로 향한다.",
+    "dialogue": "후훗~ 천유성, 아직도 안 가고 뭐 해~? 설마 이 로제타 님이 옆에 있어서 집중이 안 되는 거야~?",
+    "emotion": "JOY",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "그녀는 머리카락 한 가닥을 약지에 돌돌 감으며 곁눈질로 반응을 살핀다. 그러다 복도 쪽에서 낡은 문이 덜컹, 하고 울리자 어깨가 움찔 튀어 오른다.",
+    "dialogue": "으, 으...? 바, 바람이잖아! 놀란 거 아니거든~? 이 로제타 님이 그런 걸 무서워할 리 없잖아?",
+    "emotion": "PANIC",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": null,
+    "narration": "어색한 침묵 속에 시계 초침 소리만 또렷하게 들린다. 로제타는 괜히 문제집을 넘기다가 슬그머니 의자를 천유성 쪽으로 반 뼘 끌어당긴다. 본인은 눈치채지 못한 듯한 얼굴이다.",
+    "dialogue": "",
+    "emotion": "NEUTRAL",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "그녀는 시선을 문제집에 고정한 채, 아무렇지 않은 척 입을 연다. 목소리 끝이 아주 조금 가늘다.",
+    "dialogue": "...뭐, 너 혼자 남아 있으면 쓸쓸할 테니까~ 이 로제타 님이 특별히 어울려 주는 거야. 그러니까 먼저 가자고 하는 건... 그쪽이어야 하는 거 알지~?",
+    "emotion": "SHY",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   }
+  ],
+  "topicConcluded": false,
+  "locationTransition": null,
+  "dialogueOptions": [
+   "그럼 슬슬 가자.",
+   "*말없이 문제집을 계속 푼다.*",
+   "무서우면 무섭다고 해."
+  ],
+  "hasInnerThought": true,
+  "assistantLogId": "6b2045451b5d320092b6a5d0",
+  "statDeltas": null
+ },
+ "turns": [
+  {
+   "me": "흠... 바람이 문을 흔든 것뿐이다. 그렇게 놀랄 일이 아니다.",
+   "reply": {
+    "roomId": 34,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "천유성의 낮고 담담한 목소리가 텅 빈 교실에 가라앉는다. 그는 문제집에서 눈을 떼지도 않고, 마치 날씨를 말하듯 사실만 짚었다. 그 무심함이 오히려 형광등 아래 공기를 또렷하게 만든다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타의 손끝에서 돌돌 감기던 머리카락이 멈춘다. 놀리면 당황해야 할 상대가 눈 하나 깜짝하지 않으니, 비대칭 미소가 반쯤 굳은 채 걸려 있다.",
+      "dialogue": "에...어? 그, 그러니까 바람이라고 내가 먼저 말했잖아~! 따라 말하면서 잘난 척하지 말라구~?",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "그때 창밖에서 바람이 한 번 더 훅 불어와 유리창이 낮게 울린다. 로제타의 지팡이가 책상 모서리에 부딪혀 딸깍 소리를 낸다. 그녀는 몰래 숨을 삼키고는, 들키지 않았는지 천유성의 옆얼굴을 슬쩍 훔쳐본다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 헛기침을 하더니 의자를 아주 조금, 이번에는 의식적으로 제자리로 돌려놓는 척한다. 하지만 목소리는 한층 작아져 있다.",
+      "dialogue": "...칫, 재미없게~. 그래도 뭐, 침착한 건 인정해 줄게. 근데 시험 전날에 이 시간까지 남아 있는 건 너도 불안하다는 거잖아~? 후훗, 그치?",
+      "emotion": "SULKING",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [],
+    "hasInnerThought": true,
+    "assistantLogId": "6b2045581b5d320092b6a5d2",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "playfulness": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "흠... 놀란 기색을 숨기려 애쓸 필요는 없다. 그저 바람일 뿐이니.",
+   "reply": {
+    "roomId": 34,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "천유성은 여전히 문제집에서 눈을 떼지 않은 채 담담히 말을 얹는다. 조롱도 위로도 섞이지 않은, 그저 사실을 건네는 어조다. 그래서 더 반박할 틈이 없다. 형광등이 가늘게 웅웅거리는 소리만 교실을 채운다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타의 귀끝이 눈에 띄게 붉어진다. 그녀는 펜을 쥔 손을 소매 속으로 쑥 감추고, 비대칭 미소를 억지로 끌어올린다. 하지만 입꼬리가 한 번 떨린다.",
+      "dialogue": "아, 아니! 숨기려고 애쓴 게 아니라니까~? 이 로제타 님이 왜 그런 걸... 후, 후훗, 말도 안 되잖아?",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "복도 끝에서 먼 발소리가 지나가는 듯하더니 이내 잦아든다. 경비 아저씨의 순찰일지도 모른다. 로제타의 어깨가 또 한 번 아주 작게 움찔한다. 이번에는 숨기지 못했다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 입술을 삐죽 내밀고 천유성의 눈치를 살피다가, 문제집 모서리를 괜히 손톱으로 긁는다. 목소리가 평소의 장난기보다 한 톤 낮고 솔직하다.",
+      "dialogue": "...칫. 너, 진짜 재미없어~. 근데 말이야, 그, 그렇게 태연하면... 뭐, 조금은 믿음직하긴 하다구? 아, 아니, 그냥 해 본 말이야! 그러니까 먼저 가자고 하는 건 역시 너잖아~?",
+      "emotion": "SHY",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [
+     "그럼 같이 가자. 이제 슬슬 정리할 시간이다.",
+     "*말없이 문제집을 계속 푼다.*",
+     "무서우면 무섭다고 해도 된다."
+    ],
+    "hasInnerThought": true,
+    "assistantLogId": "6b20456b1b5d320092b6a5d4",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "trust": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "흠... 순찰이든 바람이든, 떨 이유는 없다. 문제집이나 풀어라.",
+   "reply": {
+    "roomId": 34,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "천유성의 말은 끝까지 담담했다. 문제집 페이지를 넘기는 소리가 마른 종이처럼 건조하게 교실에 퍼진다. 위로도 비웃음도 없는 그 어조는 오히려 어떤 명령처럼 단단하게 내려앉는다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타는 반사적으로 입을 열었다가, 할 말을 찾지 못하고 다시 다문다. 그녀는 자기도 모르게 등을 곧게 펴고 펜을 고쳐 쥔다. 마치 선생님에게 지적받은 학생처럼.",
+      "dialogue": "으, 으응...? 아, 알았어... 아니, 알았다구요... 아니, 그게 아니라! 푸, 풀려고 했거든~?",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "한동안 사각거리는 펜 소리만 이어진다. 로제타는 문제를 푸는 척하면서도 힐끗, 힐끗 옆을 본다. 천유성은 한 번도 고개를 돌리지 않는다. 그 사실이 이상하게 신경 쓰인다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 소매 끝을 만지작거리다가, 아주 작은 목소리로 중얼거린다. 장난기는 거의 가시고, 도발의 '♡'도 붙지 않았다. 의자는 어느새 다시 반 뼘 가까워져 있다.",
+      "dialogue": "...이 문제, 모르겠어. 가, 가르쳐 달라는 건 아니고~ 그냥, 네가 어떻게 푸는지 보고 싶은 것뿐이니까... 알았지?",
+      "emotion": "SHY",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [
+     "이 문제는 이렇게 푼다. *펜으로 짚어 준다*",
+     "먼저 가자고 하는 건 네 쪽이라고 했지. 아직 갈 생각 없나?"
+    ],
+    "hasInnerThought": true,
+    "assistantLogId": "6b20457d1b5d320092b6a5d6",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "intimacy": 1,
+       "dependency": 1
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "view": {
+  "simId": 7,
+  "parentRoomId": 10,
+  "simRoomId": 34,
+  "status": "ACTIVE",
+  "inputMode": "FREE",
+  "playMode": "WATCH",
+  "standInTone": "USUAL",
+  "premiseText": "우리가 현대 한국의 평범한 고등학생이고 로제타가 내 짝꿍인데, 시험 전날 교실에 둘만 남았다면",
+  "question": "누가 먼저 집에 가자고 할까?",
+  "answers": [],
+  "bet": null,
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": false,
+  "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+  "placeName": "교실",
+  "specialId": null,
+  "imagined": true,
+  "dial": null,
+  "result": null,
+  "createdAt": "2026-12-15T04:36:20.804585",
+  "endedAt": null
+ },
+ "roomInfo": {
+  "roomId": 34,
+  "worldId": "FANTASY_ACADEMY",
+  "worldDisplayName": "판타지 아카데미",
+  "userPersona": "강자 지존 천무성의 투신, 그의 아들. 세계의 균열이라고 불릴 정도로 날 때부터 천지가 흔들렸다. 최강이 되기 위한 모든 재능의 집대성, 투신은 아이를 6살의 나이에 세계에서 가장 위험한 지역인 그림자 군도의 심층부에 내던졌다. 그는 그 곳에서 성장하여, 다시 세상으로 올라온다.",
+  "userNickname": "천유성",
+  "currentUserLocationKey": "sim_1e7f578c",
+  "currentUserLocationDisplayName": "교실",
+  "currentDay": 1,
+  "currentDayPart": "NIGHT",
+  "currentBgmMode": "DAILY_CALM",
+  "currentDynamicLocationName": "교실",
+  "currentDynamicBgUrl": null,
+  "topicConcluded": false,
+  "secretModeActive": false,
+  "endingReached": false,
+  "endingType": null,
+  "endingTitle": null,
+  "endingEligible": false,
+  "heroines": [
+   {
+    "characterId": 6,
+    "name": "로제타",
+    "slug": "rosetta",
+    "defaultOutfit": "DAILY",
+    "profileImageUrl": "https://assets.lucid-chat.com/characters/rosetta/thumbnail.png",
+    "defaultImageUrl": null,
+    "statIntimacy": 6,
+    "statAffection": 0,
+    "statDependency": 12,
+    "statPlayfulness": -25,
+    "statTrust": 3,
+    "statLust": null,
+    "statCorruption": null,
+    "statObsession": null,
+    "statusLevel": "STRANGER",
+    "dynamicRelationTag": "낯선 사람",
+    "characterThought": "단순한 무력자가 아니라 죽음 그 자체를 걸치고 있는 괴물. 하지만 그 압도적인 힘에 왠지 모를 갈증과 호기심이 생겨버렸다.",
+    "thoughtUnlocked": true,
+    "lastSpokenAt": "2026-12-15T04:37:33.903263"
+   }
+  ],
+  "presences": [
+   {
+    "characterId": 6,
+    "currentLocationKey": "sim_1e7f578c",
+    "currentLocationDisplayName": "교실",
+    "lastMovedAt": "2026-12-15T04:36:20.790042"
+   }
+  ],
+  "unreadNotificationCount": 0,
+  "simulation": {
+   "simId": 7,
+   "parentRoomId": 10,
+   "simRoomId": 34,
+   "status": "ACTIVE",
+   "inputMode": "FREE",
+   "playMode": "WATCH",
+   "standInTone": "USUAL",
+   "premiseText": "우리가 현대 한국의 평범한 고등학생이고 로제타가 내 짝꿍인데, 시험 전날 교실에 둘만 남았다면",
+   "question": "누가 먼저 집에 가자고 할까?",
+   "answers": [],
+   "bet": null,
+   "turn": 3,
+   "maxTurns": 8,
+   "act": 2,
+   "closing": false,
+   "needsOpening": false,
+   "canonEligible": false,
+   "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+   "placeName": "교실",
+   "specialId": null,
+   "imagined": true,
+   "dial": null,
+   "result": null,
+   "createdAt": "2026-12-15T04:36:20.804585",
+   "endedAt": null
+  }
+ },
+ "end": {
+  "simId": 7,
+  "parentRoomId": 10,
+  "simRoomId": 34,
+  "status": "ENDED",
+  "inputMode": "FREE",
+  "playMode": "WATCH",
+  "standInTone": "USUAL",
+  "premiseText": "우리가 현대 한국의 평범한 고등학생이고 로제타가 내 짝꿍인데, 시험 전날 교실에 둘만 남았다면",
+  "question": "누가 먼저 집에 가자고 할까?",
+  "answers": [],
+  "bet": null,
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": false,
+  "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+  "placeName": "교실",
+  "specialId": null,
+  "imagined": true,
+  "dial": null,
+  "result": {
+   "title": "시험 전날 밤, 둘만 남은 교실",
+   "answer": "이 가정에서 드러난 것: 먼저 집에 가자고 말한 사람은 나오지 않았다. 로제타는 끝까지 \"아직도 안 가고 뭐 해~?\"라며 천유성이 먼저 일어나길 기다리는 쪽에 가깝다.",
+   "evidence": "\"후훗~ 천유성, 아직도 안 가고 뭐 해~?\"",
+   "betHit": null,
+   "dreamLine": "꿈에서 텅 빈 교실 형광등 아래, 그가 문제집만 보며 \"문제집이나 풀어라\"고 하던 목소리가 자꾸 떠올랐다.",
+   "statMoves": [
+    {
+     "label": "친밀",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "label": "의존",
+     "from": 11,
+     "to": 12
+    },
+    {
+     "label": "장난기",
+     "from": -26,
+     "to": -25
+    },
+    {
+     "label": "신뢰",
+     "from": 2,
+     "to": 3
+    }
+   ]
+  },
+  "createdAt": "2026-12-15T04:36:20.804585",
+  "endedAt": "2026-12-15T04:37:35.8973929"
+ },
+ "resolve": 200,
+ "ms": 76231
+}

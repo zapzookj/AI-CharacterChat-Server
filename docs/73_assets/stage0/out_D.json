@@ -1,0 +1,495 @@
+{
+ "case": "D",
+ "req": {
+  "inputMode": "FREE",
+  "freeText": "로제타가 사실 나를 감시하러 온 암살자였고, 오늘 밤 그 사실을 내가 알아 버렸다면",
+  "freeAnchor": "ELSEWHERE",
+  "playMode": "WATCH",
+  "standInTone": "CAREFUL"
+ },
+ "start": {
+  "status": 200,
+  "body": {
+   "simId": 6,
+   "parentRoomId": 10,
+   "simRoomId": 33,
+   "status": "ACTIVE",
+   "inputMode": "FREE",
+   "playMode": "WATCH",
+   "standInTone": "CAREFUL",
+   "premiseText": "로제타가 사실 나를 감시하러 온 암살자였고, 오늘 밤 그 사실을 내가 알아 버렸다면",
+   "question": null,
+   "answers": [],
+   "bet": null,
+   "turn": 0,
+   "maxTurns": 8,
+   "act": 1,
+   "closing": false,
+   "needsOpening": true,
+   "canonEligible": false,
+   "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+   "placeName": "로제타와 함께 있는 공",
+   "specialId": null,
+   "imagined": true,
+   "dial": null,
+   "result": null,
+   "createdAt": "2026-12-15T04:34:55.969263",
+   "endedAt": null
+  }
+ },
+ "opening": {
+  "roomId": 33,
+  "scenes": [
+   {
+    "speaker": null,
+    "narration": "밤의 공 안은 숨소리마저 울릴 만큼 고요하다. 희미한 푸른 마력등 아래, 로제타의 빨간 망토가 바닥에 길게 끌린다. 그녀의 지팡이 끝에는 아직 식지 않은 마력의 잔광이 맺혀 있다. 방금 전까지 감춰 두었던 단검의 칼집이 발치에 떨어져 있다.",
+    "dialogue": "",
+    "emotion": "NEUTRAL",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "로제타는 평소처럼 입꼬리를 올리려 했지만, 한쪽 끝이 어색하게 떨린다. 들켰다는 사실보다, 눈앞의 천유성이 조금도 놀라지 않았다는 사실이 그녀를 더 흔들고 있다. 그녀는 머리카락을 약지에 감으며 애써 여유를 연기한다.",
+    "dialogue": "후훗~ 뭐야, 벌써 알아챈 거야~? 눈치만 빠른 신입생이었네, 천유성~ ...근데 왜 안 놀라? 보통은 좀 소리도 지르고 그러잖아?",
+    "emotion": "FLIRTATIOUS",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": null,
+    "narration": "침묵이 흐른다. 유성의 시선이 그녀에게 닿은 순간, 공 안의 공기가 한 겹 무겁게 가라앉는다. 그림자 군도의 심층에서 살아 돌아온 자만이 가질 수 있는 기척이다. 로제타의 지팡이를 쥔 손가락 마디가 하얗게 질린다.",
+    "dialogue": "",
+    "emotion": "NEUTRAL",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   },
+   {
+    "speaker": "로제타",
+    "narration": "그녀는 한 걸음 물러서다가, 스스로 물러섰다는 걸 깨닫고 이를 문다. 환영 마법으로 얼굴을 덮으려 했지만 마력이 흔들려 표정이 번지듯 일그러진다. 목소리가 평소보다 반 톤 높다.",
+    "dialogue": "으...? 아, 아니! 이건 그냥 이 로제타 님이 널 시험해 본 거라고~! 의뢰? 임무? 그런 건... 그, 그래도 이야기는 들어 줄 거지? 도망치지 않고 여기 서 있는 건 네 쪽이잖아?",
+    "emotion": "PANIC",
+    "location": null,
+    "time": null,
+    "outfit": null,
+    "bgmMode": null,
+    "expressionId": null,
+    "expressionImageUrl": null
+   }
+  ],
+  "topicConcluded": false,
+  "locationTransition": null,
+  "dialogueOptions": [
+   "\"누가 보냈지?\"",
+   "*말없이 한 걸음 다가선다*",
+   "\"계속 연기해 봐. 끝까지 들어 줄 테니.\""
+  ],
+  "hasInnerThought": true,
+  "assistantLogId": "6b2044f01b5d320092b6a5c9",
+  "statDeltas": null
+ },
+ "turns": [
+  {
+   "me": "...대답을 서두를 필요는 없다. 먼저 묻겠다. 그 단검을 누구의 명으로 들고 왔는지, 그리고 나를 살핀 지 얼마나 되었는지.",
+   "reply": {
+    "roomId": 33,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "유성의 목소리는 낮고 평탄하다. 협박도 분노도 실리지 않았는데, 그 평온함이 오히려 공 안의 공기를 더 무겁게 짓누른다. 발치에 떨어진 단검의 칼집이 푸른 마력등 아래서 희미하게 반짝인다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타의 어깨가 움찔 떨린다. 머리카락을 감던 손가락이 멈추고, 루비색 눈동자가 순간 흔들린다. 그녀는 대답할 말을 고르듯 입술을 달싹이다 억지로 웃음을 끌어올린다.",
+      "dialogue": "어, 어머나~ 취조야~? 이 로제타 님한테 그런 걸 따박따박 물어도 되는 줄 알아? ...후, 후훗. 그, 그런 건 비밀이잖아~?",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "유성은 대꾸 없이 그저 기다린다. 서두를 필요 없다던 말대로, 침묵 자체가 질문이 되어 그녀를 압박한다. 멀리서 물방울 떨어지는 소리만이 공 안을 채운다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그 침묵을 견디지 못한 로제타가 지팡이를 가슴께로 끌어안는다. 환영 마법으로 덮어 둔 표정이 조각조각 벗겨지며, 숨기려던 겁먹은 얼굴이 드러난다. 목소리가 점점 작아진다.",
+      "dialogue": "...가, 가문 쪽 의뢰야. 누구인지는... 나도 정확히 몰라. 편지에는 인장뿐이었으니까. 관찰은... 입학 직후부터, 그러니까 며칠 안 됐어. 정말이야, 천유성... 거짓말 아니야.",
+      "emotion": "FRIGHTENED",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [],
+    "hasInnerThought": true,
+    "assistantLogId": "6b2045041b5d320092b6a5cb",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "dependency": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "비밀이라... 그렇다면 답을 강요하진 않겠다. 다만 하나만 알아 두어라. 침묵이 길어질수록, 그 비밀은 네 편이 아닌 내 쪽에 가까워진다.",
+   "reply": {
+    "roomId": 33,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "유성의 말이 끝나도 공 안의 공기는 풀리지 않는다. 위협의 형태를 하지 않은 경고가 오히려 더 깊이 박힌다. 푸른 마력등의 빛이 한 번 일렁이고, 바닥에 길게 끌린 붉은 망토 자락이 미세하게 떨린다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타는 방금 이미 말해 버렸다는 걸 뒤늦게 자각한 듯 입을 다문다. 지팡이를 끌어안은 팔에 힘이 들어가고, 루비색 눈이 유성을 올려다보다 황급히 피한다. 평소의 비대칭 미소는 흔적도 없다.",
+      "dialogue": "...비, 비밀이라고 한 건 말이야, 그, 그냥 습관이잖아? 숨기려는 게 아니라... 아, 아니, 숨기는 게 맞긴 한데...!",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "유성은 한 걸음도 움직이지 않는다. 다만 그림자 군도의 심층에서 길러진 기척이 조용히 방 안을 채운다. 로제타는 그 무게에 숨이 얕아져 작게 침을 삼킨다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 떨어진 단검 칼집을 힐끗 보고, 다시 유성을 본다. 환영 마법으로 덮을 기력도 없는지 맨얼굴 그대로, 자존심과 두려움 사이에서 흔들리는 목소리가 낮게 새어 나온다.",
+      "dialogue": "...의뢰 인장은, 우리 가문 문장이 아니었어. 그건 확실해. 그러니까... 나 혼자 쓰고 버려질 말일 수도 있다는 거, 알고는 있었어. ...이 정도면, 됐잖아? 나한테 뭘 더 바라는 건데, 천유성...",
+      "emotion": "FRIGHTENED",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [
+     "의뢰의 인장에 대해 더 자세히 말해 봐라.",
+     "네가 버려질 말이라면, 선택지는 하나가 아니다.",
+     "오늘은 여기까지 하지. 단검은 두고 가라."
+    ],
+    "hasInnerThought": true,
+    "assistantLogId": "6b2045191b5d320092b6a5cd",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "dependency": 1,
+       "playfulness": -1,
+       "trust": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "me": "...그 단검이 네 것이라면, 지금 그걸 주워 들지는 마라. 나는 네가 무엇을 하려는지 아직 판단하지 못했다.",
+   "reply": {
+    "roomId": 33,
+    "scenes": [
+     {
+      "speaker": null,
+      "narration": "유성의 말이 떨어지자 공 안의 공기가 한 겹 더 가라앉는다. 푸른 마력등 아래, 발치의 단검 칼집이 차갑게 반짝인다. 로제타의 시선이 무심코 그쪽으로 향했다가, 황급히 되돌아온다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타는 칼집을 향해 반쯤 뻗었던 손을 허공에서 멈춘다. 자신이 무엇을 하려 했는지 깨달은 듯 손가락이 파르르 떨리고, 그녀는 그 손을 지팡이 뒤로 숨기듯 끌어당긴다.",
+      "dialogue": "...안, 안 주워! 누가 줍는다고 그랬어~? 그냥... 그냥 눈이 간 것뿐이잖아...!",
+      "emotion": "PANIC",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "그녀는 천천히 두 손을 지팡이 위로 올려 보이며, 한 걸음 더 물러선다. 이번에는 물러선 것을 숨기려 하지도 않는다. 환영 마법으로 덮을 여력이 없는 맨얼굴이 그대로 드러난다.",
+      "dialogue": "판단... 하는 중이라는 거지? 그, 그럼 그 사이엔 나, 가만히 있을게. 이 로제타 님이 얌전히 있어 주는 거니까, 고맙게 생각해야... 해, 해야 하는 거야...",
+      "emotion": "FRIGHTENED",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": null,
+      "narration": "멀리서 물방울이 떨어지는 소리가 한 번, 또 한 번 울린다. 유성은 여전히 움직이지 않는다. 판단이 내려지기 전까지, 이 밤의 주도권이 누구에게 있는지는 분명하다.",
+      "dialogue": "",
+      "emotion": "NEUTRAL",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     },
+     {
+      "speaker": "로제타",
+      "narration": "로제타는 작게 숨을 들이쉬고, 흔들리는 루비색 눈으로 유성을 올려다본다. 자존심이 남아 있는 마지막 한 조각이 목소리를 붙든다.",
+      "dialogue": "...한 가지만 물을게. 판단이 끝나면, 나는... 어떻게 되는 거야, 천유성?",
+      "emotion": "PLEADING",
+      "location": null,
+      "time": null,
+      "outfit": null,
+      "bgmMode": null,
+      "expressionId": null,
+      "expressionImageUrl": null
+     }
+    ],
+    "topicConcluded": false,
+    "locationTransition": null,
+    "dialogueOptions": [
+     "네 처분은 네가 하는 행동에 달렸다.",
+     "의뢰인에 대해 아는 것을 전부 말해라.",
+     "...일단 앉아라. 이야기가 길어질 것이다."
+    ],
+    "hasInnerThought": false,
+    "assistantLogId": "6b20452d1b5d320092b6a5cf",
+    "statDeltas": [
+     {
+      "characterId": 6,
+      "characterName": "로제타",
+      "changes": {
+       "trust": 1
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "view": {
+  "simId": 6,
+  "parentRoomId": 10,
+  "simRoomId": 33,
+  "status": "ACTIVE",
+  "inputMode": "FREE",
+  "playMode": "WATCH",
+  "standInTone": "CAREFUL",
+  "premiseText": "로제타가 사실 나를 감시하러 온 암살자였고, 오늘 밤 그 사실을 내가 알아 버렸다면",
+  "question": null,
+  "answers": [],
+  "bet": null,
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": false,
+  "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+  "placeName": "로제타와 함께 있는 공",
+  "specialId": null,
+  "imagined": true,
+  "dial": null,
+  "result": null,
+  "createdAt": "2026-12-15T04:34:55.969263",
+  "endedAt": null
+ },
+ "roomInfo": {
+  "roomId": 33,
+  "worldId": "FANTASY_ACADEMY",
+  "worldDisplayName": "판타지 아카데미",
+  "userPersona": "강자 지존 천무성의 투신, 그의 아들. 세계의 균열이라고 불릴 정도로 날 때부터 천지가 흔들렸다. 최강이 되기 위한 모든 재능의 집대성, 투신은 아이를 6살의 나이에 세계에서 가장 위험한 지역인 그림자 군도의 심층부에 내던졌다. 그는 그 곳에서 성장하여, 다시 세상으로 올라온다.",
+  "userNickname": "천유성",
+  "currentUserLocationKey": "sim_d93bbed3",
+  "currentUserLocationDisplayName": "로제타와 함께 있는 공",
+  "currentDay": 1,
+  "currentDayPart": "NIGHT",
+  "currentBgmMode": "TENSE",
+  "currentDynamicLocationName": "로제타와 함께 있는 공",
+  "currentDynamicBgUrl": null,
+  "topicConcluded": false,
+  "secretModeActive": false,
+  "endingReached": false,
+  "endingType": null,
+  "endingTitle": null,
+  "endingEligible": false,
+  "heroines": [
+   {
+    "characterId": 6,
+    "name": "로제타",
+    "slug": "rosetta",
+    "defaultOutfit": "DAILY",
+    "profileImageUrl": "https://assets.lucid-chat.com/characters/rosetta/thumbnail.png",
+    "defaultImageUrl": null,
+    "statIntimacy": 5,
+    "statAffection": 0,
+    "statDependency": 13,
+    "statPlayfulness": -27,
+    "statTrust": 4,
+    "statLust": null,
+    "statCorruption": null,
+    "statObsession": null,
+    "statusLevel": "STRANGER",
+    "dynamicRelationTag": "낯선 사람",
+    "characterThought": "단순한 무력자가 아니라 죽음 그 자체를 걸치고 있는 괴물. 하지만 그 압도적인 힘에 왠지 모를 갈증과 호기심이 생겨버렸다.",
+    "thoughtUnlocked": true,
+    "lastSpokenAt": "2026-12-15T04:36:13.113379"
+   }
+  ],
+  "presences": [
+   {
+    "characterId": 6,
+    "currentLocationKey": "sim_d93bbed3",
+    "currentLocationDisplayName": "로제타와 함께 있는 공",
+    "lastMovedAt": "2026-12-15T04:34:55.95319"
+   }
+  ],
+  "unreadNotificationCount": 0,
+  "simulation": {
+   "simId": 6,
+   "parentRoomId": 10,
+   "simRoomId": 33,
+   "status": "ACTIVE",
+   "inputMode": "FREE",
+   "playMode": "WATCH",
+   "standInTone": "CAREFUL",
+   "premiseText": "로제타가 사실 나를 감시하러 온 암살자였고, 오늘 밤 그 사실을 내가 알아 버렸다면",
+   "question": null,
+   "answers": [],
+   "bet": null,
+   "turn": 3,
+   "maxTurns": 8,
+   "act": 2,
+   "closing": false,
+   "needsOpening": false,
+   "canonEligible": false,
+   "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+   "placeName": "로제타와 함께 있는 공",
+   "specialId": null,
+   "imagined": true,
+   "dial": null,
+   "result": null,
+   "createdAt": "2026-12-15T04:34:55.969263",
+   "endedAt": null
+  }
+ },
+ "end": {
+  "simId": 6,
+  "parentRoomId": 10,
+  "simRoomId": 33,
+  "status": "ENDED",
+  "inputMode": "FREE",
+  "playMode": "WATCH",
+  "standInTone": "CAREFUL",
+  "premiseText": "로제타가 사실 나를 감시하러 온 암살자였고, 오늘 밤 그 사실을 내가 알아 버렸다면",
+  "question": null,
+  "answers": [],
+  "bet": null,
+  "turn": 3,
+  "maxTurns": 8,
+  "act": 2,
+  "closing": false,
+  "needsOpening": false,
+  "canonEligible": false,
+  "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+  "placeName": "로제타와 함께 있는 공",
+  "specialId": null,
+  "imagined": true,
+  "dial": null,
+  "result": {
+   "title": "그림자 속의 암살자",
+   "answer": "이 가정에서 드러난 것: 로제타는 단검을 두고 물러서며 판단이 끝날 때까지 얌전히 있겠다고 한다.",
+   "evidence": "유성의 말이 떨어지자 공 안의 공기가 한 겹 더 가라앉는다. 푸른 마력등 아래, 발치의 단검 칼집이 차갑게 반짝인다. 로제타의 시선이 무심코 그쪽으로 향했다가, 황급히 되돌아온다.",
+   "betHit": null,
+   "dreamLine": "꿈에서 나는 푸른 마력등 아래 떨어진 단검 칼집과, 지팡이를 끌어안고 맨얼굴로 가만히 서 있던 로제타를 보았다.",
+   "statMoves": [
+    {
+     "label": "의존",
+     "from": 11,
+     "to": 13
+    },
+    {
+     "label": "장난기",
+     "from": -26,
+     "to": -27
+    },
+    {
+     "label": "신뢰",
+     "from": 2,
+     "to": 4
+    }
+   ]
+  },
+  "createdAt": "2026-12-15T04:34:55.969263",
+  "endedAt": "2026-12-15T04:36:14.9989758"
+ },
+ "resolve": 200,
+ "ms": 80140
+}
