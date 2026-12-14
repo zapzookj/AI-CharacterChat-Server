@@ -84,7 +84,7 @@ class LobbyServiceCarryOverKeyTest {
 
     private Map<Long, String> keysByRoom(boolean ugcStoryOn, User user, List<ChatRoom> rooms) {
         when(userRepository.findByUsername("tester")).thenReturn(Optional.of(user));
-        when(chatRoomRepository.findAllByUser_IdOrderByLastActiveAtDesc(USER_ID)).thenReturn(rooms);
+        when(chatRoomRepository.findMainRoomsByUserOrderByLastActiveAtDesc(USER_ID)).thenReturn(rooms);
         return service(ugcStoryOn).getMyRooms("tester").stream()
             .collect(Collectors.toMap(RoomSummaryResponse::roomId, r -> r.carryOverWorldKey() == null ? "" : r.carryOverWorldKey(), (a, b) -> a));
     }

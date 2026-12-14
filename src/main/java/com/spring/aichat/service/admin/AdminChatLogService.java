@@ -29,7 +29,8 @@ public class AdminChatLogService {
                 r.getId(),
                 r.getCharacter() != null ? r.getCharacter().getName() : null,
                 r.getChatMode() != null ? r.getChatMode().name() : null,
-                chatLogMongoRepository.countByRoomId(r.getId())))
+                chatLogMongoRepository.countByRoomId(r.getId()),
+                r.getSimParentRoomId()))
             .toList();
     }
 

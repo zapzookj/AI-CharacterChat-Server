@@ -5,5 +5,7 @@ public record AdminRoomSummary(
     Long roomId,
     String characterName,
     String chatMode,
-    long logCount
+    long logCount,
+    // [docs/73] 「만약에」 가정 방이면 본편 방 id, 본편이면 null — CS 화면에서 가정 방을 구분한다(목록에서 빼지 않는다)
+    Long simParentRoomId
 ) {}

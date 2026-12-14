@@ -109,7 +109,9 @@ public final class StoryV2Responses {
         boolean endingEligible,
         List<HeroineStateResponse> heroines,
         List<CharacterPresenceResponse> presences,
-        int unreadNotificationCount
+        int unreadNotificationCount,
+        // [docs/73 §H-3] 「만약에」 가정 방이면 그 가정, 본편 방이면 null
+        StorySimDtos.SimView simulation
     ) {}
 
     public record HeroineStateResponse(

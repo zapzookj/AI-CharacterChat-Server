@@ -352,6 +352,34 @@ public class ChatLogDocument {
     }
 
     /**
+     * [docs/73 스토리 시뮬레이터] 로그 1건을 다른 방으로 복사한다 — 본편→가정 방(맥락 6건), 가정 방→본편(있었던 일로).
+     *
+     * <p>{@link #copyForCarryOver}와 다른 점: ① {@code hidden}을 보존한다(숨은 {@code [ACTION:]} 로그가 화면에 뜨지 않게)
+     * ② {@code createdAt}을 호출부가 정한다(편입 시 원본 시각을 두면 본편 기록 사이에 끼어든다 — B-5)
+     * ③ {@code statDeltas}는 호출부가 비울지 정한다(±5 상한 적용값과 어긋나므로 편입 때는 비운다)
+     * ④ {@code importedFromRoomId}도 호출부가 정한다. id는 선지정한다(감사가 createdAt을 덮지 않게).
+     */
+    public static ChatLogDocument copyForSimulation(ChatLogDocument src, Long targetRoomId, LocalDateTime createdAt,
+                                                    boolean keepStatDeltas, Long importedFromRoomId) {
+        return ChatLogDocument.builder()
+            .id(new ObjectId().toHexString())
+            .roomId(targetRoomId)
+            .role(src.getRole())
+            .rawContent(src.getRawContent())
+            .cleanContent(src.getCleanContent())
+            .emotionTag(src.getEmotionTag())
+            .innerThought(src.getInnerThought())
+            .thoughtUnlocked(src.isThoughtUnlocked())
+            .scenesJson(src.getScenesJson())
+            .dialogueOptionsJson(src.getDialogueOptionsJson())
+            .statDeltas(keepStatDeltas ? src.getStatDeltas() : null)
+            .hidden(src.isHidden())
+            .importedFromRoomId(importedFromRoomId)
+            .createdAt(createdAt)
+            .build();
+    }
+
+    /**
      * 이식 경계 나레이션(가시 SYSTEM 로그). UI 구분선 + LLM 히스토리에 "여기부터 이 세계"라는 경계 신호.
      * 이식 배치의 일부이므로 {@code importedFromRoomId}를 찍어 오프닝 가드·유저 턴 카운트에서 함께 제외된다.
      * createdAt을 명시(마지막 이식 로그 직후)해 정렬이 결정적이 되도록 id를 선지정한다.

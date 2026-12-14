@@ -159,7 +159,8 @@ public class LobbyService {
     @Transactional(readOnly = true)
     public List<RoomSummaryResponse> getMyRooms(String username) {
         User user = findUserByUsername(username);
-        List<ChatRoom> rooms = chatRoomRepository.findAllByUser_IdOrderByLastActiveAtDesc(user.getId());
+        // [docs/73 §B-8] 「만약에」 가정 방은 로비·보관함에 뜨지 않는다 — 리포지토리 쿼리가 sim_parent_room_id IS NULL로 거른다.
+        List<ChatRoom> rooms = chatRoomRepository.findMainRoomsByUserOrderByLastActiveAtDesc(user.getId());
         return rooms.stream()
             // [E-1 A-3] THEATER 방 제외 — TheaterLobbyService가 별도 세션 목록을 제공하므로
             //   (1) 로비 "기억의 끈"에서 중복 표시 방지, (2) V1 스탯 경로(getDominantStatName 등)로

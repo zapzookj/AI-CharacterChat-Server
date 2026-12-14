@@ -238,7 +238,8 @@ public class TheaterLobbyService {
     public List<TheaterSessionCard> getMyTheaterSessions(String username) {
         User user = findUser(username);
         List<ChatRoom> theaterRooms = chatRoomRepository
-            .findAllByUser_IdAndChatModeOrderByLastActiveAtDesc(user.getId(), ChatMode.THEATER);
+            // [docs/73] 리포지토리가 본편 한정 이름으로 바뀌었다 — 극장 방은 sim_parent_room_id가 항상 NULL이라 결과 동일.
+            .findAllByUser_IdAndChatModeAndSimParentRoomIdIsNullOrderByLastActiveAtDesc(user.getId(), ChatMode.THEATER);
 
         List<TheaterSessionCard> cards = new ArrayList<>();
         for (ChatRoom room : theaterRooms) {

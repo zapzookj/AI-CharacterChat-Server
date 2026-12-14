@@ -119,7 +119,8 @@ public class PromptLabPreviewCollector {
         ChatMode chatMode = PromptLabCatalog.STORY.equals(mode) ? ChatMode.STORY
             : PromptLabCatalog.FREE.equals(mode) ? ChatMode.SANDBOX : null;
         if (chatMode == null) return List.of();
-        return em.createQuery("select r from ChatRoom r where r.chatMode = :m order by r.lastActiveAt desc nulls last, r.id desc",
+        // [docs/73] 「만약에」 가정 방(sim_parent_room_id 있음)은 표본에서 뺀다 — 아래 liveTestRoom 후보 쿼리도 같다.
+        return em.createQuery("select r from ChatRoom r where r.chatMode = :m and r.simParentRoomId is null order by r.lastActiveAt desc nulls last, r.id desc",
                 ChatRoom.class)
             .setParameter("m", chatMode)
             .setMaxResults(limit)
@@ -200,7 +201,7 @@ public class PromptLabPreviewCollector {
         ChatMode chatMode = PromptLabCatalog.STORY.equals(mode) ? ChatMode.STORY
             : PromptLabCatalog.FREE.equals(mode) ? ChatMode.SANDBOX : null;
         if (chatMode == null) return null;
-        List<ChatRoom> candidates = em.createQuery("select r from ChatRoom r where r.chatMode = :m and r.secretModeActive = "
+        List<ChatRoom> candidates = em.createQuery("select r from ChatRoom r where r.chatMode = :m and r.simParentRoomId is null and r.secretModeActive = "
                     + (secret ? "true" : "false") + " order by r.lastActiveAt desc nulls last, r.id desc", ChatRoom.class)
             .setParameter("m", chatMode)
             .setMaxResults(LIVE_SAMPLE_CANDIDATES)

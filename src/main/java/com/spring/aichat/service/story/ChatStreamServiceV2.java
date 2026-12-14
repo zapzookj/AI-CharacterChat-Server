@@ -121,6 +121,11 @@ public class ChatStreamServiceV2 {
     // [2026-07-31 에픽 A] UGC 월드 STORY — 접근 재검증(월드 재잠금) + 정적 배경(대표 배경 직서빙)
     private final com.spring.aichat.domain.ugc.UgcWorldRepository ugcWorldRepository;
     private final com.spring.aichat.domain.ugc.UgcWorldLocationRepository ugcWorldLocationRepository;
+    // [docs/73 스토리 시뮬레이터] 가정 방 턴 훅 — 본편 방(sim_parent_room_id IS NULL)에서는 호출되지 않는다.
+    private final com.spring.aichat.service.story.sim.SimulationTurnSupport simTurnSupport;
+
+    /** [docs/73] 가정 방 오프닝 중복 실행 방지(같은 방 두 요청이 동시에 needsOpening=true를 볼 수 있다). */
+    private static final Set<Long> SIM_OPENING_IN_FLIGHT = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     private static final int RAG_SKIP_THRESHOLD = 6;
 
@@ -194,6 +199,21 @@ public class ChatStreamServiceV2 {
             }
             // [에픽 A] UGC 접근 재검증 — 철회/재잠금된 캐릭터·월드의 기존 방 차단 (V1 blockIfUgcInaccessible의 V2판)
             if (blockIfUgcStoryInaccessible(roomForCheck, emitter)) return;
+            // [docs/73 §B-7] 「만약에」 가정 방 — 차감 전에 거른다.
+            //   ① 장소 이동·시간 넘기기 액션은 쓰지 않는다(NEXT_SCENE은 허용 — 흐름 진행은 가정 안에서도 필요).
+            //   ② 끝났거나 턴 상한에 닿은 가정은 SIM_FINISHED. TX-1 안에서 한 번 더 확인한다(그 사이 끝날 수 있다).
+            final boolean simRoom = roomForCheck.isSimulation();
+            if (simRoom) {
+                String at = actionType == null ? "" : actionType.toUpperCase();
+                if ("MOVE".equals(at) || "TIME_ADVANCE".equals(at)) {
+                    sendSseError(emitter, "SIM_ACTION_NOT_ALLOWED", "가정 안에서는 장소 이동이나 시간 넘기기를 쓸 수 없어요.");
+                    return;
+                }
+                if (simTurnSupport.findBySimRoom(roomId).map(s -> !s.acceptsTurn()).orElse(true)) {
+                    sendSseError(emitter, "SIM_FINISHED", "이 가정은 더 이어갈 수 없어요. 이야기를 정리해 주세요.");
+                    return;
+                }
+            }
             // [에픽 A] UGC 월드 방(world==null)은 시크릿 불허 확정 — null 가드 겸 정책
             boolean isSecretCheck = roomForCheck.isSecretModeActive()
                 && roomForCheck.getWorld() != null
@@ -216,6 +236,8 @@ public class ChatStreamServiceV2 {
             JpaPreResult jpa = txTemplate.execute(status -> {
                 ChatRoom room = chatRoomRepository.findWithMemberAndWorldById(roomId)
                     .orElseThrow(() -> new NotFoundException("채팅방이 존재하지 않습니다."));
+                // [docs/73] 가정 방 — 차감과 같은 트랜잭션에서 재확인. 던지면 차감도 함께 롤백된다(과금은 본편 턴과 동일).
+                if (room.isSimulation()) simTurnSupport.requireAcceptsTurn(roomId);
                 int cost = boostModeResolver.resolveEnergyCost(room.getChatMode(), room.getUser());
                 EnergySplit charge = room.getUser().consumeEnergy(cost);
                 long logCount = chatLogRepository.countByRoomId(roomId);
@@ -258,6 +280,12 @@ public class ChatStreamServiceV2 {
 
             // ── 4. 액션 메시지 사전 처리 (MOVE 즉시 반영 + system 메시지 인젝션 결정) ──
             String systemActionInjection = buildSystemActionInjection(jpa.room(), actionType, request.actionPayload());
+            // [docs/73 §B-7 · §H] 가정 방 — [SIMULATION] 블록을 히스토리 맨 끝 system 한 건으로. NEXT_SCENE의
+            //   [USER_ACTION]이 있으면 한 문자열로 합친다. 조립기·동결 오라클은 건드리지 않는다(섀도 대조 무영향).
+            if (simRoom) {
+                systemActionInjection = com.spring.aichat.service.story.sim.SimulationTurnSupport.combine(
+                    simTurnSupport.turnInjection(simTurnSupport.requireAcceptsTurn(roomId)), systemActionInjection);
+            }
 
             // ── 5. MongoDB USER 메시지 저장 ──
             String savedUserLogId;
@@ -293,7 +321,7 @@ public class ChatStreamServiceV2 {
             StoryV2SendResponse response;
             try {
                 response = txTemplate.execute(status -> processV2Updates(
-                    roomId, parsed, effectiveSecretMode, statDeltas));
+                    roomId, parsed, effectiveSecretMode, statDeltas, /* simUserTurn */ true));
             } catch (Exception e) {
                 log.error("❌ [V2-TX-2] failed | roomId={}", roomId, e);
                 compensateFullRollback(rollbackCtx);
@@ -307,12 +335,12 @@ public class ChatStreamServiceV2 {
             String assistantLogId = persistAssistantLog(roomId, parsed, statDeltas);
             cacheService.evictRoomInfo(roomId);
 
-            // ── 10. 오프스크린 알림 처리 ──
-            processOffscreenNotifications(jpa.room(), parsed);
+            // ── 10. 오프스크린 알림 처리 ── [docs/73] 가정 방은 알림을 만들지 않는다(가정 속 문자가 본편처럼 뜨면 안 된다)
+            if (!simRoom) processOffscreenNotifications(jpa.room(), parsed);
 
-            // ── 11. 동적 배경 처리 (마지막 씬 기준) ──
-            LocationTransition locationTransition =
-                processDynamicBackground(jpa.room(), parsed);
+            // ── 11. 동적 배경 처리 (마지막 씬 기준) ── [docs/73] 본편 밖 무대(sim_ 키)는 건너뛴다 — 무대는 시작 때 정해졌다
+            LocationTransition locationTransition = isSimStage(jpa.room())
+                ? null : processDynamicBackground(jpa.room(), parsed);
 
             // ── 12. SSE final_result (모든 씬 포함) ──
             AiJsonOutputV2.SceneV2 lastSceneAi = parsed.aiOutput().lastScene();
@@ -360,7 +388,8 @@ public class ChatStreamServiceV2 {
         if (e instanceof BusinessException be) {
             String code = be.getErrorCode().name();
             boolean actionable = switch (be.getErrorCode()) {
-                case INSUFFICIENT_ENERGY, PREMIUM_REQUIRED, CONTENT_BLOCKED, PERSONA_UNDERAGE -> true;
+                case INSUFFICIENT_ENERGY, PREMIUM_REQUIRED, CONTENT_BLOCKED, PERSONA_UNDERAGE,
+                     SIM_FINISHED -> true;   // [docs/73] 가정 턴 상한·종료 — 프런트가 끝 정리로 넘긴다
                 default -> false;
             };
             log.warn("⚠️ [V2-STREAM] business error | roomId={} | code={}", roomId, code, e);
@@ -392,6 +421,7 @@ public class ChatStreamServiceV2 {
     public void generateOpeningStream(Long roomId, SseEmitter emitter) {
         long totalStart = System.currentTimeMillis();
         log.info("⏱ [V2-OPENING] ====== START ====== roomId={}", roomId);
+        boolean simOpeningClaimed = false;   // [docs/73] 가정 방 오프닝 중복 방지 표지 — finally에서 푼다
 
         try {
             ChatRoom room = chatRoomRepository.findWithMemberAndWorldById(roomId)
@@ -403,14 +433,34 @@ public class ChatStreamServiceV2 {
             // [에픽 A] UGC 접근 재검증 — 오프닝 경로도 동일 차단(우회 방지)
             if (blockIfUgcStoryInaccessible(room, emitter)) return;
 
-            // 멱등 가드 — 이미 로그가 있으면 오프닝/대화가 존재 → 재생성 금지, 빈 완료
-            // [docs/55 Carry-Over] 자유 모드에서 이식된 로그(importedFromRoomId != null)는 제외한다 —
-            //   기록을 들고 들어온 방도 오프닝(재회)을 정확히 한 번 생성해야 한다. 프론트의 needsOpening 판정도 같은 축.
-            long existingLogs = chatLogRepository.countByRoomIdAndImportedFromRoomIdIsNull(roomId);
-            if (existingLogs > 0) {
-                log.info("↩️ [V2-OPENING] skip — room already has {} own logs", existingLogs);
-                try { emitter.complete(); } catch (Exception ignore) {}
-                return;
+            // 유저 턴이 없으므로 도입 생성 신호를 system 메시지(systemActionInjection)로 주입.
+            String openingCue = "[OPENING] 이야기의 도입 장면을 지금 생성하라. 유저는 아직 행동하지 않았다.";
+            boolean openingModeFlag = true;
+            final boolean simRoom = room.isSimulation();
+            if (simRoom) {
+                // [docs/73 §H-3] 가정 방의 첫 장면 — 로그 수가 아니라 needsOpening으로 판정한다(HERE 시작은 맥락 로그가
+                //   복사돼 있고 needsOpening=false라 열지 않는다). 어셈블러의 도입 지시(openingMode)는 쓰지 않는다 —
+                //   본편 도입이 아니라 '전제의 첫 장면'이므로 [SIMULATION] 블록이 그 지시를 대신한다. 무과금·턴 미계산.
+                String simCue = simTurnSupport.findBySimRoom(roomId)
+                    .map(simTurnSupport::openingInjection).orElse(null);
+                if (simCue == null || !SIM_OPENING_IN_FLIGHT.add(roomId)) {
+                    log.info("↩️ [V2-OPENING] sim skip — opening not needed or in flight | roomId={}", roomId);
+                    try { emitter.complete(); } catch (Exception ignore) {}
+                    return;
+                }
+                simOpeningClaimed = true;
+                openingCue = simCue;
+                openingModeFlag = false;
+            } else {
+                // 멱등 가드 — 이미 로그가 있으면 오프닝/대화가 존재 → 재생성 금지, 빈 완료
+                // [docs/55 Carry-Over] 자유 모드에서 이식된 로그(importedFromRoomId != null)는 제외한다 —
+                //   기록을 들고 들어온 방도 오프닝(재회)을 정확히 한 번 생성해야 한다. 프론트의 needsOpening 판정도 같은 축.
+                long existingLogs = chatLogRepository.countByRoomIdAndImportedFromRoomIdIsNull(roomId);
+                if (existingLogs > 0) {
+                    log.info("↩️ [V2-OPENING] skip — room already has {} own logs", existingLogs);
+                    try { emitter.complete(); } catch (Exception ignore) {}
+                    return;
+                }
             }
 
             Long userId = room.getUser().getId();
@@ -424,20 +474,20 @@ public class ChatStreamServiceV2 {
                 roomId, routing.currentSpeakerId(), routing.isAmbient());
 
             boolean effectiveSecretMode = resolveSecretMode(room);
-            // 유저 턴이 없으므로 도입 생성 신호를 system 메시지(systemActionInjection)로 주입.
-            String openingCue = "[OPENING] 이야기의 도입 장면을 지금 생성하라. 유저는 아직 행동하지 않았다.";
 
             ParsedV2Result parsed = streamLlmAndParseV2(
                 room, routing.currentSpeakerId(), "",
                 openingCue, /* logCountForRag */ 1L,
-                effectiveSecretMode, /* openingMode */ true, emitter, rollbackCtx);
+                effectiveSecretMode, /* openingMode */ openingModeFlag, emitter, rollbackCtx);
             if (parsed == null) return;
 
             // ── TX-2 상태 반영 (오프닝은 stat/time/ending/promotion 미변경 — 프롬프트로 제약, BGM 등만 반영) ──
             final java.util.List<com.spring.aichat.domain.chat.TurnStatDelta> statDeltas = new java.util.ArrayList<>(); // [docs/70 M-15]
             StoryV2SendResponse response;
             try {
-                response = txTemplate.execute(status -> processV2Updates(roomId, parsed, effectiveSecretMode, statDeltas));
+                // [docs/73] 가정 방이면 TX-2가 needsOpening=false로 닫는다(턴은 세지 않는다).
+                response = txTemplate.execute(status -> processV2Updates(roomId, parsed, effectiveSecretMode, statDeltas,
+                    /* simUserTurn */ false));
             } catch (Exception e) {
                 log.error("❌ [V2-OPENING-TX2] failed | roomId={}", roomId, e);
                 compensateFullRollback(rollbackCtx);
@@ -449,8 +499,8 @@ public class ChatStreamServiceV2 {
             String assistantLogId = persistAssistantLog(roomId, parsed, statDeltas);
             cacheService.evictRoomInfo(roomId);
 
-            processOffscreenNotifications(room, parsed);
-            LocationTransition locationTransition = processDynamicBackground(room, parsed);
+            if (!simRoom) processOffscreenNotifications(room, parsed);   // [docs/73] 가정 방은 알림 없음
+            LocationTransition locationTransition = isSimStage(room) ? null : processDynamicBackground(room, parsed);
 
             AiJsonOutputV2.SceneV2 lastSceneAi = parsed.aiOutput().lastScene();
             boolean hasInnerThought = lastSceneAi != null && lastSceneAi.hasInnerThought();
@@ -467,7 +517,15 @@ public class ChatStreamServiceV2 {
             //   BusinessException 코드를 보존해야 FE가 접근 거부·차단을 구분할 수 있다.
             //   이 경로엔 committed 플래그가 없으므로 false를 넘긴다(보상 대상 자체가 없다).
             sendTypedStreamError(emitter, e, roomId, false);
+        } finally {
+            if (simOpeningClaimed) SIM_OPENING_IN_FLIGHT.remove(roomId);
         }
+    }
+
+    /** [docs/73] 본편 밖 무대(sim_ 키)에 있는 가정 방 — 디렉터 장소 이동·동적 배경 생성을 건너뛴다. */
+    private static boolean isSimStage(ChatRoom room) {
+        return room != null && room.isSimulation()
+            && com.spring.aichat.service.story.sim.SimulationTurnSupport.isSimStageKey(room.getCurrentUserLocationKey());
     }
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -824,10 +882,15 @@ public class ChatStreamServiceV2 {
 
     private StoryV2SendResponse processV2Updates(Long roomId, ParsedV2Result parsed,
                                                  boolean effectiveSecretMode,
-                                                 java.util.List<com.spring.aichat.domain.chat.TurnStatDelta> statDeltaSink) {
+                                                 java.util.List<com.spring.aichat.domain.chat.TurnStatDelta> statDeltaSink,
+                                                 boolean simUserTurn) {
         statDeltaSink.clear();   // [docs/70 M-15] 트랜잭션이 다시 돌아도 한 번 치만 남게
         ChatRoom freshRoom = chatRoomRepository.findWithMemberAndWorldById(roomId)
             .orElseThrow(() -> new NotFoundException("채팅방이 존재하지 않습니다."));
+        // [docs/73 §B-7] 가정 방 — 엔딩·관계 승급·승급 카운터를 돌리지 않고, 본편 밖 무대(sim_ 키)면 장소 이동도 받지 않는다.
+        //   본편 방(sim_parent_room_id IS NULL)은 아래 두 값이 모두 false라 종전 경로 그대로다.
+        final boolean simRoom = freshRoom.isSimulation();
+        final boolean simStage = isSimStage(freshRoom);
         AiJsonOutputV2.SystemUpdates sysUpdates = parsed.aiOutput().systemUpdates();
         AiJsonOutputV2.SceneV2 lastScene = parsed.aiOutput().lastScene();
 
@@ -851,10 +914,11 @@ public class ChatStreamServiceV2 {
             }
         }
         // (d) 유저 위치 변경 — *어느 씬에서든* location_change 있으면 가장 마지막 것 적용
-        applyLatestUserLocationChange(freshRoom, parsed.aiOutput());
+        //     [docs/73] 본편 밖 무대의 가정 방은 무대를 떠나지 않는다(전제 밖 장소 금지 — [SIMULATION] 규칙과 같은 축)
+        if (!simStage) applyLatestUserLocationChange(freshRoom, parsed.aiOutput());
 
         // (e) 캐릭터 위치 변경 (character_movements — 응답 전체 단위)
-        if (sysUpdates != null && sysUpdates.hasCharacterMovements()) {
+        if (!simStage && sysUpdates != null && sysUpdates.hasCharacterMovements()) {
             List<WorldRoutingService.Movement> movements = sysUpdates.characterMovements().stream()
                 .map(m -> new WorldRoutingService.Movement(m.characterId(), m.locationKey()))
                 .toList();
@@ -868,10 +932,11 @@ public class ChatStreamServiceV2 {
 
         // (h) 엔딩/관계 승급 LLM trigger 처리
         if (sysUpdates != null) {
-            if (sysUpdates.isEndingTriggered()) {
+            // [docs/73] 가정 방은 엔딩·관계 승급을 발동하지 않는다(가정 속 사건이 본편 관계를 바꾸면 안 된다)
+            if (!simRoom && sysUpdates.isEndingTriggered()) {
                 endingService.processDirectorTrigger(freshRoom, true, sysUpdates.endingType());
             }
-            if (sysUpdates.relationTransition() != null) {
+            if (!simRoom && sysUpdates.relationTransition() != null) {
                 AiJsonOutputV2.RelationTransition rt = sysUpdates.relationTransition();
                 promotionService.processDirectorTrigger(freshRoom,
                     new RelationPromotionService.RelationTransition(rt.characterId(), rt.from(), rt.to()));
@@ -888,13 +953,20 @@ public class ChatStreamServiceV2 {
                 }
             }
         }
-        // (i) 스탯 갱신 후 자격 활성 체크
-        endingService.checkAndActivateEligibility(freshRoom);
-        promotionService.checkAndActivateEligibility(freshRoom);
-        // (j) 매 턴 deferred 카운터 ++ (활성 자격 있다면)
-        promotionService.incrementDeferredCounters(roomId);
+        // (i) 스탯 갱신 후 자격 활성 체크 · (j) 매 턴 deferred 카운터 ++ (활성 자격 있다면)
+        //     [docs/73] 가정 방은 자격을 쌓지 않는다 — 쌓이면 디렉터 프롬프트가 승급을 유도한다
+        if (!simRoom) {
+            endingService.checkAndActivateEligibility(freshRoom);
+            promotionService.checkAndActivateEligibility(freshRoom);
+            promotionService.incrementDeferredCounters(roomId);
+        }
         // (k) lastActiveAt
         freshRoom.touch();
+        // (k') [docs/73] 가정 턴 계산 — 이 트랜잭션 커밋이 과금 확정 시점이므로 여기서 센다. 오프닝은 열림 표지만 닫는다.
+        if (simRoom) {
+            if (simUserTurn) simTurnSupport.countTurn(roomId);
+            else simTurnSupport.markOpened(roomId);
+        }
 
         // (l) [D-5b] 서사 thread 델타 병합 — 디렉터가 보고한 narrative_threads를 StoryV2State에 upsert.
         mergeNarrativeThreads(roomId, parsed.aiOutput().narrativeThreads());

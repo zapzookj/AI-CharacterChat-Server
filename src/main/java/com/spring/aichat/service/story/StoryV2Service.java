@@ -95,6 +95,9 @@ public class StoryV2Service {
     private final com.spring.aichat.service.persona.UserPersonaService userPersonaService;
     // [docs/55 Carry-Over] 자유 모드 관계 이식 — 검증은 방 생성 전, 적용은 히로인 생성 직후(같은 TX)
     private final StoryCarryOverService carryOverService;
+    // [docs/73 스토리 시뮬레이터] 본편 리셋·덮어쓰기 때 가정 방 정리 + 방 상세의 simulation 필드
+    private final com.spring.aichat.service.story.sim.StorySimulationCleaner simulationCleaner;
+    private final com.spring.aichat.service.story.sim.StorySimulationService simulationService;
 
     /**
      * [블록 B 페르소나] 현재 활성 프로필 스냅샷 — 본문·렌즈·성별을 방에 복사(수정 소급 불변)
@@ -116,7 +119,8 @@ public class StoryV2Service {
 
         // 유저의 V2 STORY 방들을 worldId로 매핑
         Map<WorldId, ChatRoom> existingRoomsByWorld = chatRoomRepository
-            .findAllByUser_IdAndChatModeOrderByLastActiveAtDesc(user.getId(), ChatMode.STORY).stream()
+            // [docs/73 §B-8] 본편만 — 가정 방(최근에 쓴)을 세계관의 본편으로 집지 않게.
+            .findAllByUser_IdAndChatModeAndSimParentRoomIdIsNullOrderByLastActiveAtDesc(user.getId(), ChatMode.STORY).stream()
             .filter(r -> r.getWorld() != null)
             .collect(Collectors.toMap(
                 r -> r.getWorld().getId(),
@@ -239,7 +243,7 @@ public class StoryV2Service {
                 WorldView view = worldViewService.resolve(
                     com.spring.aichat.domain.world.WorldRef.ofUgc(w.getId()));
                 ChatRoom existing = chatRoomRepository
-                    .findByUser_IdAndUgcWorldIdAndChatMode(user.getId(), w.getId(), ChatMode.STORY)
+                    .findByUser_IdAndUgcWorldIdAndChatModeAndSimParentRoomIdIsNull(user.getId(), w.getId(), ChatMode.STORY)
                     .orElse(null);
                 return toUgcWorldCard(view, heroines.size(), existing);
             })
@@ -374,7 +378,7 @@ public class StoryV2Service {
         }
 
         Optional<ChatRoom> existing = chatRoomRepository
-            .findByUser_IdAndUgcWorldIdAndChatMode(user.getId(), ref.ugcWorldId(), ChatMode.STORY);
+            .findByUser_IdAndUgcWorldIdAndChatModeAndSimParentRoomIdIsNull(user.getId(), ref.ugcWorldId(), ChatMode.STORY);
         WorldCardResponse worldCard = toUgcWorldCard(view, heroines.size(), existing.orElse(null));
 
         return new CreateContextResponse(worldCard, heroineCards, List.of(), startLocations,
@@ -396,7 +400,7 @@ public class StoryV2Service {
                 WorldView view = worldViewService.resolve(
                     com.spring.aichat.domain.world.WorldRef.ofUgc(w.getId()));
                 ChatRoom existing = chatRoomRepository
-                    .findByUser_IdAndUgcWorldIdAndChatMode(user.getId(), w.getId(), ChatMode.STORY)
+                    .findByUser_IdAndUgcWorldIdAndChatModeAndSimParentRoomIdIsNull(user.getId(), w.getId(), ChatMode.STORY)
                     .orElse(null);
                 return toUgcWorldCard(view, heroines.size(), existing);
             })
@@ -509,7 +513,7 @@ public class StoryV2Service {
 
         // 기존 방 체크
         Optional<ChatRoom> existing = chatRoomRepository
-            .findByUser_IdAndWorld_IdAndChatMode(user.getId(), worldId, ChatMode.STORY);
+            .findByUser_IdAndWorld_IdAndChatModeAndSimParentRoomIdIsNull(user.getId(), worldId, ChatMode.STORY);
 
         if (existing.isPresent()) {
             ChatRoom room = existing.get();
@@ -594,7 +598,7 @@ public class StoryV2Service {
 
         // 기존 방 체크 — 'UGC 월드당 1방'
         Optional<ChatRoom> existing = chatRoomRepository
-            .findByUser_IdAndUgcWorldIdAndChatMode(user.getId(), ref.ugcWorldId(), ChatMode.STORY);
+            .findByUser_IdAndUgcWorldIdAndChatModeAndSimParentRoomIdIsNull(user.getId(), ref.ugcWorldId(), ChatMode.STORY);
 
         if (existing.isPresent()) {
             ChatRoom room = existing.get();
@@ -751,6 +755,10 @@ public class StoryV2Service {
         if (!room.isStoryMode()) {
             throw new BadRequestException("Not a V2 STORY room");
         }
+        // [docs/73 §B-8] 가정 방은 초기화하지 않는다 — 끝내고 남기는 방법을 고르는 흐름이 따로 있다.
+        if (room.isSimulation()) {
+            throw new BadRequestException("가정 속 이야기는 초기화할 수 없어요.");
+        }
 
         // [Phase 7-V2 Pivot Fix] 버그: cascadeResetRoom이 ChatRoomHeroine을 삭제하므로
         //   *삭제 전*에 히로인 목록을 캡처해야 한다. (기존 코드는 삭제 후 조회 → 빈 리스트 →
@@ -803,6 +811,10 @@ public class StoryV2Service {
      */
     private void cascadeResetRoom(ChatRoom room, boolean includePersona) {
         Long roomId = room.getId();
+
+        // 0. [docs/73 §B-8] 이 본편에서 갈라 낸 「만약에」 가정 방 전부 — 방 행·히로인·프레즌스·기억·로그·story_simulations.
+        //    본편을 처음부터 다시 쓰면 그 위에 세운 가정도 의미를 잃는다(덮어쓰기·초기화 두 호출부 공통).
+        simulationCleaner.purgeSimulationsOf(roomId);
 
         // [E-4.6] 캐스트 id를 **삭제 전에** 캡처한다 — 6번 단계의 캐릭터별 메모리 캐시 무효화에 쓴다.
         //   메모리 행이 이미 정리됐는데 Redis 캐시만 살아 있는 (room, char) 조합은
@@ -930,7 +942,9 @@ public class StoryV2Service {
             room.isEndingEligible(),
             heroineStates,
             presenceResponses,
-            (int) unreadCount
+            (int) unreadCount,
+            // [docs/73 §H-3] 가정 방이면 그 가정의 SimView, 본편이면 null
+            simulationService.viewForRoom(room)
         );
     }
 

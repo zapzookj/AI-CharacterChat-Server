@@ -191,6 +191,17 @@ helper:
   global-daily-message-cap: ${HELPER_GLOBAL_DAILY_CAP:3000}    # 전역 안전판(0=무제한). 초과 시 HELPER_UNAVAILABLE
   output-filter-enabled: ${HELPER_OUTPUT_FILTER_ENABLED:true}  # moderation.chat-enabled와 분리된 별도 노브(§4-5)
 
+# [docs/73 §H-4] 스토리 시뮬레이터 「만약에…」 — 기본 켜짐은 의도(프런트 입구가 ?sim=1 숨은 입구).
+#   끄면 새 가정을 열 수 없다(이미 만든 가정 방의 가드는 그대로). 보조 호출은 Claude Haiku 직결(위 CLAUDE_API_KEY 공유) —
+#   키가 비면 재료·전제 읽기·대역·판정·끝 정리가 정적 폴백으로 간다.
+story:
+  sim:
+    enabled: ${STORY_SIM_ENABLED:true}
+    max-turns: 8
+    model: ${STORY_SIM_MODEL:claude-haiku-5-5}
+    call-timeout-ms: ${STORY_SIM_TIMEOUT_MS:20000}
+    max-tokens: 1024
+
 # Fal.ai
 fal:
   api-key: ${FAL_API_KEY}

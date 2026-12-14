@@ -280,6 +280,67 @@ public class ChatRoomHeroine {
         this.carriedFromRoomId = sandbox.getId();
     }
 
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    //  [docs/73 스토리 시뮬레이터] 스토리 → 스토리(가정 방) 복사
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    /**
+     * 본편 히로인 행의 관계 상태를 가정 방의 이 행에 <b>절대값으로</b> 복사한다(docs/73 §B-3).
+     * 8축 스탯·관계 단계·관계 태그·속마음·마지막 감정을 가져오고, 세션 메타(발화 시각·일러 hint)와
+     * 이식 흔적({@code carriedFromRoomId})은 비운다 — 채우면 오프닝 재회 문구가 따라온다(B-8).
+     * 호출 전제: 이 행이 방금 {@link #create}로 만들어진 직후. {@link #seedFromSandbox}는 자유 방만 받아서 별도로 둔다.
+     */
+    public void seedFromStoryHeroine(ChatRoomHeroine src) {
+        if (src == null) throw new IllegalArgumentException("seedFromStoryHeroine: 원본 없음");
+        this.statIntimacy    = clamp(src.statIntimacy);
+        this.statAffection   = clamp(src.statAffection);
+        this.statDependency  = clamp(src.statDependency);
+        this.statPlayfulness = clamp(src.statPlayfulness);
+        this.statTrust       = clamp(src.statTrust);
+        this.statLust        = clamp(src.statLust);
+        this.statCorruption  = clamp(src.statCorruption);
+        this.statObsession   = clamp(src.statObsession);
+        this.statusLevel = src.statusLevel != null ? src.statusLevel : RelationStatus.STRANGER;
+        this.dynamicRelationTag = src.dynamicRelationTag;
+        this.characterThought = src.characterThought;
+        this.thoughtUpdatedAtTurn = 0;
+        this.lastEmotion = src.lastEmotion;
+        this.lastIllustrationHint = null;
+        this.lastSpokenAt = null;
+        this.carriedFromRoomId = null;
+    }
+
+    /**
+     * [docs/73 마음 다이얼] 노말 5축 중 하나를 덮어쓴다(가정 방 전용). 축 이름은 서비스의 다이얼 축 키
+     * (INTIMACY·AFFECTION·DEPENDENCE·PLAYFULNESS·TRUST). 시크릿 축은 받지 않는다(E-6).
+     * @return 덮어쓰기 전 값
+     */
+    public int overrideNormalStat(String axis, int value) {
+        int v = clamp(value);
+        int before;
+        switch (axis) {
+            case "INTIMACY"    -> { before = statIntimacy;    statIntimacy = v; }
+            case "AFFECTION"   -> { before = statAffection;   statAffection = v; }
+            case "DEPENDENCE"  -> { before = statDependency;  statDependency = v; }
+            case "PLAYFULNESS" -> { before = statPlayfulness; statPlayfulness = v; }
+            case "TRUST"       -> { before = statTrust;       statTrust = v; }
+            default -> throw new IllegalArgumentException("unknown dial axis: " + axis);
+        }
+        return before;
+    }
+
+    /** [docs/73 관계 건너뛰기] 가정 방의 관계 단계·태그 덮어쓰기. "처음 만난 사이"는 노말·시크릿 수치도 0으로. */
+    public void applyRelationSkip(RelationStatus status, String tag, boolean resetStats) {
+        this.statusLevel = status;
+        this.dynamicRelationTag = tag;
+        if (resetStats) {
+            this.statIntimacy = 0;  this.statAffection = 0;  this.statDependency = 0;
+            this.statPlayfulness = 0;  this.statTrust = 0;
+            this.statLust = 0;  this.statCorruption = 0;  this.statObsession = 0;
+            this.characterThought = null;
+        }
+    }
+
     /** 자유 모드에서 이식된 관계인지. */
     public boolean isCarriedOver() {
         return this.carriedFromRoomId != null;

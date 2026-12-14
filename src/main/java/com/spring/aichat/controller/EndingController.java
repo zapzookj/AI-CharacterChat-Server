@@ -46,9 +46,13 @@ public class EndingController {
         }
         // [docs/13 B-8.5] chatMode 가드 부재 — 극장 방 ID로 V1 엔딩 파이프라인(LLM 3콜)을
         //   그대로 돌릴 수 있었다. 극장 엔딩은 TheaterFinalityController 소관이다.
-        ChatMode mode = chatRoomRepository.findById(roomId)
-            .orElseThrow(() -> new NotFoundException("방을 찾을 수 없습니다."))
-            .getChatMode();
+        com.spring.aichat.domain.chat.ChatRoom endingRoom = chatRoomRepository.findById(roomId)
+            .orElseThrow(() -> new NotFoundException("방을 찾을 수 없습니다."));
+        // [docs/73] 「만약에」 가정 방은 엔딩을 만들지 않는다 — 가정 속 결말이 본편 엔딩으로 남으면 안 된다.
+        if (endingRoom.isSimulation()) {
+            throw new BadRequestException("가정 속 이야기에서는 엔딩을 만들 수 없습니다.");
+        }
+        ChatMode mode = endingRoom.getChatMode();
         if (mode == ChatMode.THEATER) {
             throw new BadRequestException("극장 세션의 엔딩은 이 경로로 생성할 수 없습니다.");
         }

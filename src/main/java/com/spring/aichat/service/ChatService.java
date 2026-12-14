@@ -61,6 +61,8 @@ public class ChatService {
     private final PromptInjectionGuard injectionGuard;
     private final com.spring.aichat.domain.illustration.BackgroundCacheRepository backgroundCacheRepository;
     private final MemoryService memoryService;
+    // [docs/73] 본편 스토리 방 초기화 시 딸린 가정 방 정리
+    private final com.spring.aichat.service.story.sim.StorySimulationCleaner simulationCleaner;
     /** [2026-09-11] 자유 방 페르소나 재적용 — 초기화 시 자동 + 설정창 수동 액션 공용 */
     private final com.spring.aichat.service.persona.UserPersonaService userPersonaService;
 
@@ -350,11 +352,19 @@ public class ChatService {
      */
     @Transactional
     public void deleteChatRoom(Long roomId) {
-        chatLogRepository.deleteByRoomId(roomId);
-        ttsService.cancelRoomAfterCommit(roomId);
         ChatRoom room = chatRoomRepository.findById(roomId).orElseThrow(
             () -> new NotFoundException("채팅방이 존재하지 않습니다. roomId=" + roomId)
         );
+        // [docs/73 §B-8] 「만약에」 가정 방은 이 경로로 비우지 않는다. 본편 스토리 방을 비우면 그 위의 가정 방도 함께 지운다.
+        //   (종전엔 로그 삭제가 방 조회보다 먼저였다 — 가드가 로그 삭제 뒤에 오지 않게 조회를 앞으로 옮겼다. 404 의미는 같다.)
+        if (room.isSimulation()) {
+            throw new com.spring.aichat.exception.BadRequestException("가정 속 이야기는 이 방법으로 지울 수 없어요.");
+        }
+        if (room.isStoryMode()) {
+            simulationCleaner.purgeSimulationsOf(roomId);
+        }
+        chatLogRepository.deleteByRoomId(roomId);
+        ttsService.cancelRoomAfterCommit(roomId);
         room.resetAll();   // 페르소나는 건드리지 않는다(V1 호환) — 재적용은 아래에서 명시적으로
         // ⚠ 모드 가드는 여기서 직접 건다. resetAll()의 requireSandbox()는 throw가 주석 처리된
         //   no-op(ChatRoom.java:479-483)이라 스토리 방을 막아주지 않는다 — 그걸 믿으면

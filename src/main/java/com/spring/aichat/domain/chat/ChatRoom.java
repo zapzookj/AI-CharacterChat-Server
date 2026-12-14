@@ -60,17 +60,18 @@ import java.time.LocalDateTime;
 @Table(name = "chat_rooms",
     uniqueConstraints = {
         @UniqueConstraint(name = "uk_user_character_mode",
-            columnNames = {"user_id", "character_id", "chat_mode"}),
-        @UniqueConstraint(name = "uk_user_world_mode",
-            columnNames = {"user_id", "world_id", "chat_mode"}),
-        @UniqueConstraint(name = "uk_user_ugc_world_mode",
-            columnNames = {"user_id", "ugc_world_id", "chat_mode"})
+            columnNames = {"user_id", "character_id", "chat_mode"})
+        // [docs/73 §B-8 · V46] uk_user_world_mode · uk_user_ugc_world_mode는 여기서 뗐다 —
+        //   "본편 방(sim_parent_room_id IS NULL)에 한해 유일"한 부분 유니크 인덱스로 V46이 같은 이름으로 만든다.
+        //   JPA 애노테이션은 부분 인덱스를 표현하지 못하고, 남겨 두면 ddl-auto=update가 전체 제약을
+        //   다시 만들려 들 수 있다(CLAUDE.md §2-0). 되살리지 마라.
     },
     indexes = {
         @Index(name = "idx_room_user_active", columnList = "user_id, last_active_at"),
         @Index(name = "idx_room_character", columnList = "character_id"),
         @Index(name = "idx_room_world", columnList = "world_id"),
-        @Index(name = "idx_room_ugc_world", columnList = "ugc_world_id")
+        @Index(name = "idx_room_ugc_world", columnList = "ugc_world_id"),
+        @Index(name = "idx_room_sim_parent", columnList = "sim_parent_room_id")
     })
 public class ChatRoom {
 
@@ -361,6 +362,14 @@ public class ChatRoom {
     @Column(name = "carry_over_at")
     private LocalDateTime carryOverAt;
 
+    /**
+     * [docs/73 스토리 시뮬레이터] 이 방이 본편에서 갈라 낸 「만약에」 가정 방이면 본편 방 id, 본편이면 null.
+     * FK 없는 BIGINT(V2 관례, V46). 가정 방도 chat_mode=STORY라 {@link #isStoryMode()}·{@code requireStory()}를
+     * 통과한다 — 본편만 찾는 곳은 반드시 이 값으로 직접 거른다({@link #isSimulation()}).
+     */
+    @Column(name = "sim_parent_room_id")
+    private Long simParentRoomId;
+
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     //  생성자 — 모드별 분리
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -493,6 +502,83 @@ public class ChatRoom {
     public boolean isSandboxMode() { return this.chatMode == ChatMode.SANDBOX; }
     /** [에픽 A] UGC 월드 무대의 STORY V2 방인가 (브리지 — world enum FK 대신 ugcWorldId). */
     public boolean isUgcWorldStory() { return isStoryMode() && this.ugcWorldId != null; }
+    /** [docs/73] 본편에서 갈라 낸 「만약에」 가정 방인가. 본편만 찾는 모든 곳이 이 값으로 거른다. */
+    public boolean isSimulation() { return this.simParentRoomId != null; }
+
+    /**
+     * [docs/73 §B-3] 본편 방을 복제한 가정 방 — 같은 유저·세계관·페르소나 스냅샷·시크릿 플래그·날짜·시간대·장소.
+     * 승급/엔딩 자격·이식 흔적({@code carryOverAt})은 가져오지 않는다. 히로인 행·프레즌스·기억·로그는 서비스가 복사한다.
+     * 장소는 본편 그대로 두고, 다른 무대로 시작하면 서비스가 {@link #applySimulationStage}로 바꾼다.
+     */
+    public static ChatRoom createSimulationOf(ChatRoom parent) {
+        if (parent == null || !parent.isStoryMode() || parent.isSimulation()) {
+            throw new IllegalArgumentException("createSimulationOf: 본편 STORY 방만 갈라 낼 수 있다");
+        }
+        ChatRoom r = new ChatRoom();
+        r.user = parent.user;
+        r.world = parent.world;
+        r.ugcWorldId = parent.ugcWorldId;
+        r.chatMode = ChatMode.STORY;
+        r.simParentRoomId = parent.id;
+        r.lastActiveAt = LocalDateTime.now();
+        r.userPersona = parent.userPersona;
+        r.personaStatsJson = parent.personaStatsJson;
+        r.personaGender = parent.personaGender;
+        r.storyUserNickname = parent.storyUserNickname;
+        r.secretModeActive = parent.secretModeActive;
+        r.ttsEnabled = parent.ttsEnabled;
+        r.ttsEnergyCostAccepted = parent.ttsEnergyCostAccepted;
+        r.currentBgmMode = parent.currentBgmMode;
+        r.currentUserLocationKey = parent.currentUserLocationKey;
+        r.currentDay = parent.currentDay != null ? parent.currentDay : 1;
+        r.currentDayPart = parent.currentDayPart != null ? parent.currentDayPart : DayPart.defaultStart();
+        r.currentDynamicLocationName = parent.currentDynamicLocationName;
+        r.currentDynamicCanonicalKey = parent.currentDynamicCanonicalKey;
+        r.currentDynamicBgUrl = parent.currentDynamicBgUrl;
+        r.endingEligible = false;
+        return r;
+    }
+
+    /**
+     * [docs/73 §B-2 · §B-7] 본편 밖 무대 — 디렉터가 새 장소를 만들었을 때와 같은 모양으로 넣는다:
+     * {@code currentUserLocationKey = currentDynamicCanonicalKey = stageKey}, {@code currentDynamicLocationName = placeName}.
+     * 이름만 채우면 {@code WorldView.resolveLocationDisplay}가 표시하지 않는다(키가 같을 때만 이름을 쓴다).
+     * 배경 URL은 본편 값을 그대로 둔다(프런트가 '상상 배경'으로 흐리게 깐다).
+     */
+    public void applySimulationStage(String stageKey, String placeName) {
+        requireStory();
+        if (!isSimulation()) throw new IllegalStateException("applySimulationStage: 가정 방 전용");
+        this.currentUserLocationKey = stageKey;
+        this.currentDynamicCanonicalKey = stageKey;
+        this.currentDynamicLocationName = placeName;
+    }
+
+    /** [docs/73] 가정 방의 시작 시간대 — '전제 읽기'가 시간대를 뽑았을 때만. */
+    public void applySimulationDayPart(DayPart dayPart) {
+        requireStory();
+        if (!isSimulation()) throw new IllegalStateException("applySimulationDayPart: 가정 방 전용");
+        if (dayPart != null) this.currentDayPart = dayPart;
+    }
+
+    /**
+     * [docs/73 §B-5 있었던 일로] 가정이 끝난 시점의 장소·시간을 본편에 옮긴다. 본편 방에만 호출한다.
+     * 날짜는 뒤로 가지 않는다(가정 방은 본편 날짜에서 출발하므로 같거나 크다).
+     */
+    public void applyCanonStageFrom(ChatRoom sim) {
+        requireStory();
+        if (isSimulation() || sim == null || !sim.isSimulation() || !this.id.equals(sim.simParentRoomId)) {
+            throw new IllegalArgumentException("applyCanonStageFrom: 이 방에서 갈라 낸 가정 방만");
+        }
+        this.currentUserLocationKey = sim.currentUserLocationKey;
+        if (sim.currentDay != null && (this.currentDay == null || sim.currentDay >= this.currentDay)) {
+            this.currentDay = sim.currentDay;
+        }
+        if (sim.currentDayPart != null) this.currentDayPart = sim.currentDayPart;
+        this.currentDynamicLocationName = sim.currentDynamicLocationName;
+        this.currentDynamicCanonicalKey = sim.currentDynamicCanonicalKey;
+        this.currentDynamicBgUrl = sim.currentDynamicBgUrl;
+        this.lastActiveAt = LocalDateTime.now();
+    }
 
     /** SANDBOX 검증 — Story 모드에서 V1 필드 접근 시 명시적 에러. */
     private void requireSandbox() {

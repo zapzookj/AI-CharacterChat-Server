@@ -72,14 +72,21 @@ public interface ChatRoomRepository extends JpaRepository<ChatRoom, Long> {
      * V2 Story 진입 — World당 1방 unique 보장.
      * StoryCreateFlow 진입 시 기존 방 존재 여부 체크 + 입장.
      */
+    //  [docs/73 §B-8] 「만약에」 가정 방도 chat_mode=STORY + 같은 user·world다. 단건 조회가 가정 방까지 잡으면
+    //  Optional이 두 행에 걸려 예외가 나고, 목록은 가정 방을 본편처럼 띄운다 — 그래서 본편만 찾는 이름으로 바꿨다
+    //  (구 이름은 남기지 않는다 — CLAUDE.md §2-6: 오버로드를 남기면 호출부가 조용히 낡은 경로로 컴파일된다).
     @EntityGraph(attributePaths = {"user", "world"})
-    Optional<ChatRoom> findByUser_IdAndWorld_IdAndChatMode(Long userId, WorldId worldId, ChatMode chatMode);
+    Optional<ChatRoom> findByUser_IdAndWorld_IdAndChatModeAndSimParentRoomIdIsNull(Long userId, WorldId worldId, ChatMode chatMode);
 
-    boolean existsByUser_IdAndWorld_IdAndChatMode(Long userId, WorldId worldId, ChatMode chatMode);
+    /** [docs/73] 호출부 없음 — 본편 한정 이름으로만 둔다. */
+    boolean existsByUser_IdAndWorld_IdAndChatModeAndSimParentRoomIdIsNull(Long userId, WorldId worldId, ChatMode chatMode);
 
-    /** [2026-07-31 에픽 A] UGC 월드 STORY 방 — 'UGC 월드당 1방'(uk_user_ugc_world_mode) 진입점. */
+    /** [2026-07-31 에픽 A] UGC 월드 STORY 방 — 'UGC 월드당 1방'(uk_user_ugc_world_mode) 진입점. [docs/73] 본편만. */
     @EntityGraph(attributePaths = {"user"})
-    Optional<ChatRoom> findByUser_IdAndUgcWorldIdAndChatMode(Long userId, Long ugcWorldId, ChatMode chatMode);
+    Optional<ChatRoom> findByUser_IdAndUgcWorldIdAndChatModeAndSimParentRoomIdIsNull(Long userId, Long ugcWorldId, ChatMode chatMode);
+
+    /** [docs/73] 본편 방에서 갈라 낸 가정 방들 — 본편 초기화·덮어쓰기 때 함께 정리한다. */
+    List<ChatRoom> findBySimParentRoomId(Long simParentRoomId);
 
     /**
      * [V2] World 기반 fetch 단일 조회 — ChatStreamService의 진입점.
@@ -96,21 +103,22 @@ public interface ChatRoomRepository extends JpaRepository<ChatRoom, Long> {
      * 호출처에서 chatMode로 분기하여 어느 FK가 살아있는지 판단.
      */
     @EntityGraph(attributePaths = {"character", "world"})
-    @Query("SELECT r FROM ChatRoom r WHERE r.user.id = :userId ORDER BY r.lastActiveAt DESC")
-    List<ChatRoom> findAllByUser_IdOrderByLastActiveAtDesc(@Param("userId") Long userId);
+    @Query("SELECT r FROM ChatRoom r WHERE r.user.id = :userId AND r.simParentRoomId IS NULL ORDER BY r.lastActiveAt DESC")
+    List<ChatRoom> findMainRoomsByUserOrderByLastActiveAtDesc(@Param("userId") Long userId);   // [docs/73] 가정 방 제외(로비·보관함·이어가기)
 
     /**
-     * 유저의 특정 모드 방들 — Theater 분리는 chatMode=THEATER 별도 처리.
+     * 유저의 특정 모드 방들 — Theater 분리는 chatMode=THEATER 별도 처리. [docs/73] 가정 방 제외.
      */
     @EntityGraph(attributePaths = {"character", "world"})
-    List<ChatRoom> findAllByUser_IdAndChatModeOrderByLastActiveAtDesc(Long userId, ChatMode chatMode);
+    List<ChatRoom> findAllByUser_IdAndChatModeAndSimParentRoomIdIsNullOrderByLastActiveAtDesc(Long userId, ChatMode chatMode);
 
     /**
-     * 유저의 Dialogue 그룹 (STORY/SANDBOX) — Continue 패널에서 Theater와 분리 표시.
+     * 유저의 Dialogue 그룹 (STORY/SANDBOX) — Continue 패널에서 Theater와 분리 표시. [docs/73] 가정 방 제외(호출부 없음).
      */
     @EntityGraph(attributePaths = {"character", "world"})
     @Query("SELECT r FROM ChatRoom r WHERE r.user.id = :userId " +
         "AND r.chatMode IN (com.spring.aichat.domain.enums.ChatMode.STORY, com.spring.aichat.domain.enums.ChatMode.SANDBOX) " +
+        "AND r.simParentRoomId IS NULL " +
         "ORDER BY r.lastActiveAt DESC")
     List<ChatRoom> findDialogueRoomsByUser(@Param("userId") Long userId);
 }
