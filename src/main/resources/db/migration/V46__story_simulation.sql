@@ -20,6 +20,12 @@
 --   DELETE FROM chat_room_heroines     WHERE chat_room_id IN (SELECT room_id FROM chat_rooms WHERE sim_parent_room_id IS NOT NULL);
 --   DELETE FROM heroine_memory_summaries WHERE room_id IN (SELECT room_id FROM chat_rooms WHERE sim_parent_room_id IS NOT NULL);
 --   DELETE FROM memory_summaries       WHERE room_id IN (SELECT room_id FROM chat_rooms WHERE sim_parent_room_id IS NOT NULL);
+--   DELETE FROM scene_illustrations    WHERE chat_room_id IN (SELECT room_id FROM chat_rooms WHERE sim_parent_room_id IS NOT NULL);
+--   DELETE FROM offscreen_notifications WHERE chat_room_id IN (SELECT room_id FROM chat_rooms WHERE sim_parent_room_id IS NOT NULL);
+--   DELETE FROM relation_promotion_eligibilities WHERE chat_room_id IN (SELECT room_id FROM chat_rooms WHERE sim_parent_room_id IS NOT NULL);
+--   DELETE FROM story_v2_state         WHERE room_id IN (SELECT room_id FROM chat_rooms WHERE sim_parent_room_id IS NOT NULL);
+--   -- tts_response_audio(room_id, FK 없음)는 지우지 않는다 — 진행 중 작업의 환불·저장 객체 정리가 그 행을 쓴다.
+--   --   가정 방 TTS가 있었다면 먼저 앱의 취소 경로(TtsService.cancelRoom)로 정리한 뒤 행을 지운다.
 --   DELETE FROM chat_rooms             WHERE sim_parent_room_id IS NOT NULL;
 --   -- (Mongo chat_logs의 가정 방 로그는 story_simulations.sim_room_id 목록으로 따로 지운다)
 --   -- ② 원래 유일 규칙 복원
@@ -132,6 +138,14 @@ CREATE TABLE IF NOT EXISTS story_simulations (
     ended_at              TIMESTAMP(6),
     resolved_at           TIMESTAMP(6)
 );
+
+-- 3-b) 검토·0단계 실험 반영(같은 V46 안 — 아직 운영 미적용). 표가 이미 있는 DB도 올라오도록 CREATE 뒤 ADD COLUMN으로 둔다.
+--   parent_log_count    : 갈라 낸 시점 본편의 로그 수(지문). 본편이 그 뒤 진행됐으면 '있었던 일로'를 막는다.
+--   canon_day           : '있었던 일로'를 고른 시점의 본편 날짜(하루 1회 판정 기준 — 시작 날짜가 아니다).
+--   canon_logs_appended : '있었던 일로' 로그를 본편에 다 붙였는가(실패하면 다음 조회 때 다시 붙인다).
+ALTER TABLE story_simulations ADD COLUMN IF NOT EXISTS parent_log_count BIGINT;
+ALTER TABLE story_simulations ADD COLUMN IF NOT EXISTS canon_day INTEGER;
+ALTER TABLE story_simulations ADD COLUMN IF NOT EXISTS canon_logs_appended BOOLEAN NOT NULL DEFAULT FALSE;
 
 CREATE INDEX IF NOT EXISTS idx_sim_parent_created ON story_simulations (parent_room_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_sim_room ON story_simulations (sim_room_id);
