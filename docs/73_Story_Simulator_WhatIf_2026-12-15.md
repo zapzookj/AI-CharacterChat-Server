@@ -1,6 +1,6 @@
 # 73. 스토리 시뮬레이터 「만약에…」 — 설계·목업 (2026-12-15)
 
-**상태: 설계 + 인터랙티브 목업 완료, 종원 컨펌 대기. 운영 코드 미착수.**
+**상태(2026-12-15 갱신): 종원 방향 수령 — 카드 방식과 자유 입력을 둘 다 열어 실험(§H). E-1은 변경 확정, E-2~E-9는 권고안을 잠정값으로 두고 구현 중.**
 목업: [`73_assets/story_simulator_mockup.html`](73_assets/story_simulator_mockup.html) (브라우저에서 바로 열림. 캐릭터·본편 배경은 운영 CDN, 무인도 배경 2장은 이 목업용으로 새로 생성)
 결정 대기 항목은 **E절**. 확정되면 `19_assets/decisions_confirmed.md`에 먼저 적고 이 문서를 고친다(CLAUDE.md §1-8).
 
@@ -346,3 +346,112 @@ B-7의 핵심 주장(끝 system 메시지는 섀도 대조에 걸리지 않는�
 5. 새 컨텍스트 검토(특히 B-8 가드 전수) → 로컬 기동 확인 → 종원 실기기 확인.
 
 서버 구현은 더 싼 모델로 내릴 수 있다. 0단계와 B-8 가드 점검은 내리지 않는 편이 낫다.
+
+---
+
+## H. 2026-12-15 종원 방향 반영 — 자유 입력 경로 · 실험 구현 (이 절이 B·E·G와 어긋나면 이 절이 우선)
+
+종원의 말은 `19_assets/decisions_confirmed.md` §Q에 원문으로 적었다. 핵심 두 문장:
+
+> "카드를 고르는 방식이면 자유도가 많이 한정 될 것 같다."
+> "둘 다 열어보고(유저가 모두 입력할 수 있는 케이스도) 실험해보는게 나을 것 같다."
+
+→ **E-1은 권고안대로가 아니다.** 상황 만들기 시트에 탭 두 개를 나란히 둔다: **직접 쓰기**(자유 입력) · **카드로 조립**(B-2). 어느 쪽으로 만든 가정인지 기록해(`inputMode`) 나중에 비교한다. E-2~E-9는 종원이 답하지 않았으므로 **권고안을 잠정값**으로 두고 구현한다(확정 아님).
+
+### H-1. 자유 입력 — 무엇을 쓰고, 서버에서 무엇이 되는가
+
+| 항목 | 설계 | 이유 |
+|---|---|---|
+| 입력 | **상황** 한 칸(300자, 필수) + **궁금한 것** 한 칸(80자, 선택). 화면 문장은 "만약에, {상황}" | 장소·전제·인물 상태를 칸으로 쪼개지 않는다 — 쪼개면 카드 방식과 같아진다 |
+| 시작 자리 | 유저가 고르는 두 갈래: **지금 이 장면에서 이어서** / **전혀 다른 상황으로** | "있었던 일로"가 되는지를 LLM이 판정하지 않게 한다(B-2의 결정적 규칙 유지). "지금 고백하면?"처럼 말해 보고 물리는 가정(B-1 ②ⓑ)이 자유 입력에서 가장 흔할 것이라 이 갈래가 꼭 있어야 한다 |
+| 장소 | **이어서**: 본편 장소 그대로, 최근 로그 6건 복사. **다른 상황**: 시작할 때 Haiku 1회("전제 읽기")가 상황에서 **장소 이름 한 구절**(12자 이내)·시간대를 뽑아 B-2의 동적 장소 한 벌로 넣는다. 못 뽑으면 본편 장소 그대로 두고 글로만 간다 | 무대를 글로만 두면 [3] PRESENT SCENE의 세계관 장소와 충돌한다(B-7 단서 3) |
+| 배경 | 다른 상황의 배경은 **상상 배경**(본편 배경을 흐리게, 청록 톤) — E-8 잠정 | 직접 쓴 장소마다 그림을 생성하는 경로·비용은 미확인 |
+| 마음 다이얼 | **선택 부속**. 다른 상황일 때만 상황 칸 아래에 "마음도 돌려 놓기"로 접혀 있다. 서버가 글에서 수치를 추론하지는 않는다 | "의지할 수밖에 없다"는 대개 상황의 서술이지 수치가 아니다. 추론하면 유저가 모르는 사이 인물이 바뀐다 |
+| 끝 조건 | 궁금한 것이 **있으면** B-3과 같다(4턴째부터 판정). **없으면** 8턴 또는 "여기까지"로만 끝나고, 끝 카드는 답 대신 **"이 가정에서 드러난 것" 한 줄** | 물음을 강제하면 자유 입력의 뜻이 줄어든다 |
+| 답 걸기 | 없음(답 후보가 없다) | |
+| 편입 한도 | **이어서**로 시작했고 다이얼을 안 돌렸으면 "있었던 일로" 가능(차이 ±5·본편 하루 1회, E-4 잠정). **다른 상황**은 꿈·없던 일만 | 카드 방식의 규칙과 같은 선 |
+| 검사 | 유저 입력과 같은 검사 + 개행·대괄호 정규화. [SIMULATION] 문장에 넣을 때 `전제(유저가 쓴 글):` 뒤에 한 줄로 | 주입 방지(A-3) |
+
+자유 입력에서 **거칠어지는 점**(0단계에서 따로 본다): 전제가 캐릭터 설정과 정면으로 부딪치는 글("아이리가 사실 암살자였다면"), 세계관을 통째로 바꾸는 글("우리가 고등학생이라면"), 시점·인물이 여럿인 글, 한 단어짜리 글.
+
+### H-2. 1차(실험) 구현 범위
+
+넣는다: 두 입력 방식 · 갈라 내기 · [SIMULATION] 주입 · 직접/지켜보기(대역) · 3막·8턴 · 답 판정 · 끝 정리 · 세 갈래 · 외전 목록(다시 읽기) · B-8 가드.
+
+미룬다(실험 결과를 보고): 재료 뽑기의 **사전 캐시**(1차는 시트를 열 때 Haiku 1회, 방·로그 수 단위 메모리 캐시) · 떡밥 카드 · 섞기 · 기억 뒤집기 카드 · 특별 무대 배경 12장(1차는 무인도 2장만 실제 그림, 나머지 무대는 상상 배경) · 중간에 나갔다 돌아오는 "이어 쓰기" 화면(1차는 진행 중인 가정이 있으면 그 방으로 바로 보낸다) · 외전 30편 정리.
+
+보조 호출(전제 읽기·재료·대역·답 판정·끝 정리)은 **Claude Haiku 5.5 직결**로 한다(도우미 노아와 같은 방식, 키 공유·클라이언트 분리). B-9의 "Flash급"을 바꾼 이유: 로컬 OpenRouter 잔액이 0이라(2026-12-15 실측: 충전 150 / 사용 150.13) Gemini 경로를 검증할 수 없다.
+
+### H-3. API 계약 (서버·프런트가 이 표에 맞춘다)
+
+기준 경로 `/api/v1/v2/story`. 전부 로그인 필요, 방 소유권 검사. 스위치가 꺼져 있으면 `materials`는 `{enabled:false}`, 나머지는 404.
+
+| 호출 | 본문 | 응답 |
+|---|---|---|
+| `GET /rooms/{roomId}/sim/materials` | — | `Materials` |
+| `POST /rooms/{roomId}/sims` | `StartRequest` | `SimView` |
+| `GET /sims/{simId}` | — | `SimView` |
+| `POST /sims/{simId}/opening/stream` | — | SSE, 본편 `messages/stream`과 같은 이벤트. 무과금. `needsOpening=true`일 때 한 번만 |
+| `POST /rooms/{simRoomId}/messages/stream` (기존) | 기존과 같음 | 가정 방이면 서버가 [SIMULATION]을 싣고 턴 수를 센다. 다 썼거나 끝난 가정이면 409 `SIM_FINISHED` |
+| `POST /sims/{simId}/stand-in` | `{tone?}` | `{line}` 무과금 |
+| `POST /sims/{simId}/check` | — | `SimView` (답이 나왔으면 `closing=true`) 무과금 |
+| `POST /sims/{simId}/end` | — | `SimView`(`status=ENDED`, `result` 채움) |
+| `POST /sims/{simId}/resolve` | `{how:"CANON"\|"DREAM"\|"DISCARD"}` | `SimView` |
+| `GET /rooms/{roomId}/sims` | — | `SimView[]` (최신순, 외전 목록) |
+| `GET /rooms/{roomId}` (기존) | — | 가정 방이면 `simulation: SimView` 필드가 붙는다 |
+
+```jsonc
+// Materials
+{ "enabled": true,
+  "activeSim": null,                       // 진행 중인 가정이 있으면 SimView
+  "canonAvailableToday": true,
+  "heroine": { "id": 12, "name": "아이리" },
+  "hereLabel": "저택 거실 · 3일차 밤",
+  "dials": [ { "axis": "DEPENDENCE", "label": "의존", "current": 18 } ],   // 친밀·호감·의존·장난기·신뢰
+  "storyPlaces": [ { "text": "비 오는 정원에서", "placeName": "정원", "caption": "2일차, 우산을 씌워 준 곳" } ],
+  "specialStages": [ { "id": "island", "text": "무인도에 표류했는데", "placeName": "무인도 해변", "hasArt": true } ],
+  "relationSkips": [ { "id": "LOVERS", "text": "우리가 이미 연인이라면" }, { "id": "STRANGERS", "text": "오늘 처음 만난 사이라면" } ],
+  "questions": [ { "text": "먼저 약한 소리를 하는 건 누구일까?", "answers": ["아이리", "나", "둘 다 아니다"] } ],
+  "llmMaterials": true }                   // false면 storyPlaces·questions가 정적 값뿐
+
+// StartRequest
+{ "inputMode": "CARD",                     // "CARD" | "FREE"
+  "where": { "kind": "SPECIAL", "text": "무인도에 표류했는데", "placeName": "무인도 해변", "specialId": "island" },
+           // kind: "HERE" | "STORY_PLACE" | "SPECIAL" | "CUSTOM"(text 40자)
+  "twist": { "kind": "DIAL", "text": "아이리가 나에게만 의지할 수밖에 없다면", "axis": "DEPENDENCE", "value": 90 },
+           // kind: "NONE" | "DIAL" | "RELATION"(relation:"LOVERS"|"STRANGERS") | "CUSTOM"(text 40자)
+  "question": { "text": "먼저 약한 소리를 하는 건 누구일까?", "answers": ["아이리", "나", "둘 다 아니다"] },   // null 가능
+  "freeText": null, "freeAnchor": null,    // FREE: freeText(300자), freeAnchor "HERE" | "ELSEWHERE"
+  "freeQuestion": null,                    // FREE: 80자, 선택
+  "dial": null,                            // FREE + ELSEWHERE에서만: { "axis", "value" }
+  "playMode": "DIRECT",                    // "DIRECT" | "WATCH"
+  "standInTone": "USUAL",                  // "USUAL" | "BOLD" | "CAREFUL"
+  "bet": "아이리" }                         // 답 걸기, null 가능
+
+// SimView
+{ "simId": 5, "parentRoomId": 101, "simRoomId": 230,
+  "status": "ACTIVE",                      // ACTIVE | ENDED | CANON | DREAM | DISCARDED
+  "inputMode": "CARD", "playMode": "DIRECT", "standInTone": "USUAL",
+  "premiseText": "만약에, 아이리와 무인도에 표류했는데 아이리가 나에게만 의지할 수밖에 없다면",
+  "question": "먼저 약한 소리를 하는 건 누구일까?", "bet": "아이리",
+  "turn": 3, "maxTurns": 8, "act": 2, "closing": false,
+  "needsOpening": false,
+  "canonEligible": false, "canonBlockedReason": "다른 무대에서 시작한 이야기예요",
+  "placeName": "무인도 해변", "specialId": "island", "imagined": false,
+  "dial": { "label": "의존", "from": 18, "to": 90 },
+  "result": null,
+           // 끝난 뒤: { "title": "모래 위의 약속", "answer": "아이리였다", "evidence": "\"…가지 마세요.\"",
+           //           "betHit": true, "dreamLine": "꿈에서 주인님과 낯선 바닷가에 …",
+           //           "statMoves": [ { "label": "신뢰", "from": 40, "to": 46 } ] }
+  "createdAt": "2026-12-15T12:00:00", "endedAt": null }
+```
+
+### H-4. 스위치 · 배포 · 되돌리기
+
+- 서버 노브 `story.sim.enabled=${STORY_SIM_ENABLED:true}` — 끄면 새 가정을 열 수 없다(이미 만든 가정 방의 가드는 그대로 돈다). 프런트 진입은 숨은 입구: 주소에 `?sim=1`을 한 번 붙이면 그 브라우저에 기억된다(`?sim=0`으로 끔). 칩이 안 보이면 기능은 없는 것과 같다.
+- 스키마: `chat_rooms.sim_parent_room_id` 추가 + 두 유니크를 "본편 방에 한해 유일"한 부분 인덱스로 교체 + `story_simulations` 표. 되돌리기 SQL은 마이그레이션 파일 머리 주석에 적는다(가정 방 행을 먼저 지워야 원래 유니크가 선다).
+- **번호는 V46.** 술배틀 브랜치(`claude/playground-stage-c6ca6b`)가 V45를 쓰고 아직 master에 없다. V46이 먼저 운영에 들어간 뒤 V45가 오면 Flyway가 "적용된 것보다 낮은 번호"로 막는다 → 술배틀 쪽이 배포 전에 번호를 V47 이상으로 올려야 한다(공유 노트에 적음).
+
+### H-5. 0단계 결과
+
+(실험 뒤 채운다)
