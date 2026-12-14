@@ -41,16 +41,16 @@ public class SimulationTurnSupport {
     }
 
     /** 이번 유저 턴의 [SIMULATION] 블록. turn은 '이번에 진행할 턴' = 소비한 턴 + 1. */
-    public String turnInjection(StorySimulation sim) {
+    public String turnInjection(StorySimulation sim, String userName) {
         return SimulationPrompt.build(sim.getPremiseForPrompt(), "FREE".equals(sim.getInputMode()),
-            sim.getQuestion(), sim.getTurn() + 1, sim.getMaxTurns(), sim.isClosing(), false);
+            sim.getQuestion(), sim.getTurn() + 1, sim.getMaxTurns(), sim.isClosing(), false, userName);
     }
 
     /** 첫 장면 열기 블록. 열 필요가 없으면 null. */
-    public String openingInjection(StorySimulation sim) {
+    public String openingInjection(StorySimulation sim, String userName) {
         if (sim == null || !sim.isActive() || !sim.isNeedsOpening()) return null;
         return SimulationPrompt.build(sim.getPremiseForPrompt(), "FREE".equals(sim.getInputMode()),
-            sim.getQuestion(), 0, sim.getMaxTurns(), false, true);
+            sim.getQuestion(), 0, sim.getMaxTurns(), false, true, userName);
     }
 
     /** [SIMULATION] 블록과 NEXT_SCENE 등의 [USER_ACTION] 주입을 한 system 메시지로 합친다(§H 원문: 둘을 한 문자열로). */
@@ -58,6 +58,14 @@ public class SimulationTurnSupport {
         if (simBlock == null || simBlock.isBlank()) return actionInjection;
         if (actionInjection == null || actionInjection.isBlank()) return simBlock;
         return simBlock + "\n" + actionInjection;
+    }
+
+    /** TX-2 안에서 — 가정이 아직 진행 중인가(행 잠금으로 끝 정리와 직렬화). 행이 없으면 false. */
+    public boolean isActive(Long simRoomId) {
+        return findBySimRoom(simRoomId)
+            .flatMap(s -> simulationRepository.findByIdForUpdate(s.getId()))
+            .map(StorySimulation::isActive)
+            .orElse(false);
     }
 
     /** TX-2 안에서 — 과금된 유저 턴 1회를 센다. 행 잠금으로 같은 방의 두 턴이 겹쳐도 한 번씩만 오른다. */

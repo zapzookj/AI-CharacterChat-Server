@@ -52,6 +52,7 @@ public class GlobalExceptionHandler {
             // [docs/73 §H-3] 스토리 시뮬레이터 — 둘 다 클라이언트 귀책 충돌
             case SIM_ALREADY_ACTIVE -> 409;       // 본편당 열린(진행 중·미결) 가정은 하나
             case SIM_FINISHED -> 409;             // 끝났거나 턴 상한에 닿은 가정 방에 턴을 보냄
+            case SIM_DAILY_LIMIT -> 429;          // 유저 1인당 하루 가정 시작 상한
             default -> 500;
         };
 

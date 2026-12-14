@@ -32,6 +32,9 @@ public interface SceneIllustrationRepository extends JpaRepository<SceneIllustra
      * <p>FAILED(자동 환불 완료)만 제외해 실패 재시도는 허용하고, AUTO/SKIPPED 행이 유료 요청을
      * 막지 않도록 triggerSource=MANUAL로 한정하는 규칙은 종전 그대로다.
      */
+    /** [docs/73] 본편 정리 때 지워지는 「만약에」 가정 방의 씬 일러 — 갤러리에 가정 장면이 남지 않게. */
+    void deleteByChatRoomId(Long chatRoomId);
+
     boolean existsByChatRoomIdAndTriggerSourceAndStatusNotAndCreatedAtAfter(
         Long chatRoomId, String triggerSource, String status, LocalDateTime after);
 }

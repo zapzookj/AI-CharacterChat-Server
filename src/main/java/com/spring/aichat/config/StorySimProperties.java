@@ -19,6 +19,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param model         보조 호출 모델 ID.
  * @param callTimeoutMs 보조 호출 1회 상한.
  * @param maxTokens     보조 호출 max_tokens.
+ * @param dailyStartLimit 유저 1인당 하루(서버 자정 기준) 가정 시작 상한 — 남용 방지. 넘으면 429 SIM_DAILY_LIMIT.
  */
 @ConfigurationProperties(prefix = "story.sim")
 public record StorySimProperties(
@@ -26,9 +27,11 @@ public record StorySimProperties(
     Integer maxTurns,
     String model,
     Long callTimeoutMs,
-    Integer maxTokens
+    Integer maxTokens,
+    Integer dailyStartLimit
 ) {
     public StorySimProperties {
+        if (dailyStartLimit == null || dailyStartLimit <= 0) dailyStartLimit = 30;
         if (enabled == null) enabled = true;
         if (maxTurns == null || maxTurns <= 0) maxTurns = 8;
         if (model == null || model.isBlank()) model = "claude-haiku-5-5";

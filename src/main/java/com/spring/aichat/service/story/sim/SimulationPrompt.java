@@ -32,11 +32,16 @@ public final class SimulationPrompt {
      * @param maxTurns  상한
      * @param closing   답 판정이 결말 턴을 걸었는가
      * @param opening   첫 장면 열기인가
+     * @param userName  유저 호칭(방의 실효 닉네임). 비면 "유저"
      */
     public static String build(String premise, boolean freeInput, String question,
-                               int turn, int maxTurns, boolean closing, boolean opening) {
+                               int turn, int maxTurns, boolean closing, boolean opening, String userName) {
+        String user = normalize(userName, 30);
+        if (user.isEmpty()) user = "유저";
         StringBuilder b = new StringBuilder(HEADER).append('\n');
         b.append(freeInput ? "전제(유저가 쓴 글): " : "전제: ").append(normalize(premise)).append('\n');
+        // [0단계 실험] 자유 입력 "지금 로제타에게 좋아한다고 말해 버린다면"을 히로인의 고백으로 읽은 사례 — 시점을 못 박는다.
+        b.append(povLine(user)).append('\n');
         String q = normalize(question);
         if (q.isEmpty()) {
             b.append(NO_QUESTION).append('\n');
@@ -56,6 +61,11 @@ public final class SimulationPrompt {
         b.append(RULES);
         if (opening) b.append('\n').append(OPENING);
         return b.toString();
+    }
+
+    /** 전제의 시점 — 대역 프롬프트도 같은 문장을 쓴다. */
+    public static String povLine(String userName) {
+        return "시점: 전제는 " + userName + "의 시점에서 쓴 글이다. 주어가 없는 행동은 " + userName + "이(가) 하는 일이다.";
     }
 
     /**

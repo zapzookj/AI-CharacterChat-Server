@@ -132,6 +132,9 @@ public enum ErrorCode {
     /** [docs/73 §H-3] 가정이 끝났거나 턴 상한(8)에 닿았다 — 더 보낼 수 없다 → <b>409</b>(SSE면 error 이벤트의 errorCode). */
     SIM_FINISHED,
 
+    /** [docs/73] 유저 1인당 하루 가정 시작 상한(story.sim.daily-start-limit)을 넘었다 → <b>429</b>. */
+    SIM_DAILY_LIMIT,
+
     /**
      * [프롬프트 실험실 1c] 설정 정적 검증 실패 → <b>400</b>. 응답 본문 {@code details.errors / details.warnings}에 블록·칸 대상별 이슈 목록.
      */

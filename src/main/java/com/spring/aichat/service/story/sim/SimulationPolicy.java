@@ -28,7 +28,9 @@ public final class SimulationPolicy {
     /** 카드 문구(서버가 준 카드라도 클라이언트가 보내는 값이라 상한을 둔다). */
     public static final int CARD_TEXT_MAX = 60;
     public static final int QUESTION_MAX = 120;
-    public static final int ANSWER_MAX = 30;
+    public static final int ANSWER_MAX = 20;
+    public static final int ANSWERS_MAX_ITEMS = 4;
+    public static final int PLACE_NAME_MAX = 20;
     public static final int BET_MAX = 30;
     public static final int CANON_STAT_CAP = 5;
 
@@ -80,7 +82,14 @@ public final class SimulationPolicy {
             String tk = upper(r.twist().kind());
             if (!TWIST_KINDS.contains(tk)) throw new BadRequestException("twist.kind 값이 올바르지 않아요.");
             if ("CUSTOM".equals(wk)) requireText(r.where().text(), CUSTOM_TEXT_MAX, "직접 쓴 장소");
-            else if (!"HERE".equals(wk)) requireText(r.where().text(), CARD_TEXT_MAX, "어디서");
+            else if ("STORY_PLACE".equals(wk)) requireText(r.where().text(), CARD_TEXT_MAX, "어디서");
+            // SPECIAL은 서버 카드 문구를 쓴다(클라이언트 text는 쓰지 않는다) — id만 요구
+            else if ("SPECIAL".equals(wk) && (r.where().specialId() == null || r.where().specialId().isBlank())) {
+                throw new BadRequestException("무대를 골라 주세요.");
+            }
+            if (r.where().placeName() != null && r.where().placeName().length() > PLACE_NAME_MAX) {
+                throw new BadRequestException("장소 이름이 너무 길어요.");
+            }
             if ("CUSTOM".equals(tk)) requireText(r.twist().text(), CUSTOM_TEXT_MAX, "직접 쓴 다른 점");
             String axis = null;
             Integer value = null;
@@ -105,7 +114,7 @@ public final class SimulationPolicy {
                     throw new BadRequestException("물음이 너무 길어요.");
                 }
                 List<String> ans = r.question().answers();
-                if (ans != null && (ans.size() > 4 || ans.stream().anyMatch(a -> a != null && a.length() > ANSWER_MAX))) {
+                if (ans != null && (ans.size() > ANSWERS_MAX_ITEMS || ans.stream().anyMatch(a -> a != null && a.length() > ANSWER_MAX))) {
                     throw new BadRequestException("답 후보가 올바르지 않아요.");
                 }
             }
@@ -133,12 +142,66 @@ public final class SimulationPolicy {
             axis, value, null, playMode, tone);
     }
 
+    // ━━━━━━━━━━━━━━━━ 물음 · 클라이언트 문자열 ━━━━━━━━━━━━━━━━
+
+    /**
+     * 저장할 물음 — 카드는 {@code question.text}, 자유 입력은 {@code freeQuestion}. 없으면 null.
+     * [0단계 실험 E] 자유 입력 물음이 끝 정리에 '물음 없음' 형식으로 나온 사례가 있어 경로를 한 곳으로 모았다.
+     */
+    public static String questionOf(StartRequest r) {
+        String raw = "FREE".equals(upper(r.inputMode())) ? r.freeQuestion()
+            : (r.question() != null ? r.question().text() : null);
+        if (raw == null || raw.isBlank()) return null;
+        int max = "FREE".equals(upper(r.inputMode())) ? FREE_QUESTION_MAX : QUESTION_MAX;
+        String q = SimulationPrompt.normalize(raw, max);
+        return q.isEmpty() ? null : q;
+    }
+
+    /**
+     * 프롬프트에 닿을 수 있는 <b>클라이언트 문자열 전부</b> — 모더레이션·인젝션 검사 대상.
+     * 서버가 자기 문구로 갈아 끼우는 것(SPECIAL 무대 문구·RELATION 문구)은 뺀다 — 쓰지 않으므로 검사할 필요도 없다.
+     */
+    public static List<String> clientTexts(StartRequest r, Shape s) {
+        List<String> out = new java.util.ArrayList<>();
+        java.util.function.Consumer<String> add = v -> { if (v != null && !v.isBlank()) out.add(v); };
+        if ("FREE".equals(s.inputMode())) {
+            add.accept(r.freeText());
+            add.accept(r.freeQuestion());
+        } else {
+            if (r.where() != null) {
+                if (!"SPECIAL".equals(s.whereKind()) && !"HERE".equals(s.whereKind())) add.accept(r.where().text());
+                if (!"SPECIAL".equals(s.whereKind())) add.accept(r.where().placeName());
+            }
+            if (r.twist() != null && !"RELATION".equals(s.twistKind()) && !"NONE".equals(s.twistKind())) {
+                add.accept(r.twist().text());
+            }
+            if (r.question() != null) {
+                add.accept(r.question().text());
+                if (r.question().answers() != null) r.question().answers().forEach(add);
+            }
+        }
+        add.accept(r.bet());
+        return out;
+    }
+
     // ━━━━━━━━━━━━━━━━ 있었던 일로 자격 ━━━━━━━━━━━━━━━━
 
     public static final String BLOCK_ELSEWHERE = "다른 무대에서 시작한 이야기예요";
     public static final String BLOCK_TWIST = "마음이나 관계를 바꿔 놓은 이야기예요";
     public static final String BLOCK_CUSTOM_TWIST = "직접 쓴 비틀기가 들어간 이야기예요";
     public static final String BLOCK_DAILY = "오늘은 이미 있었던 일로 남긴 이야기가 있어요";
+    public static final String BLOCK_PARENT_MOVED = "본편이 그 뒤로 진행됐어요";
+
+    /**
+     * 갈라 낸 뒤 본편이 진행됐는가 — 날짜가 바뀌었거나 본편 로그가 늘었다.
+     * 지문이 없는 행(필드 추가 전 생성)은 진행된 것으로 본다(안전한 쪽).
+     */
+    public static boolean parentMoved(Integer dayAtFork, Long logCountAtFork, Integer dayNow, long logCountNow) {
+        if (logCountAtFork == null) return true;
+        int a = dayAtFork == null ? 1 : dayAtFork;
+        int b = dayNow == null ? 1 : dayNow;
+        return a != b || logCountNow > logCountAtFork;
+    }
 
     /** @return null이면 자격 있음, 아니면 화면에 그대로 쓰는 짧은 사유 */
     public static String canonBlockedReason(Shape s, boolean canonUsedToday) {

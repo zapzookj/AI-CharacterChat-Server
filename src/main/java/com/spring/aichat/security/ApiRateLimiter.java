@@ -216,4 +216,13 @@ public class ApiRateLimiter {
     public boolean checkWorldMutation(String username) {
         return isRateLimited("world_mutation", username, 2, 5);
     }
+
+    /**
+     * [docs/73 스토리 시뮬레이터] 보조 호출(시작·대역·판정·끝 정리) 전용 버킷.
+     * chat_send(1회/3초)와 <b>분리</b>한다 — 지켜보기는 "대역 → 곧바로 messages/stream"을 반복하므로
+     * 같은 버킷이면 두 번째 요청이 429가 된다(0단계 실험에서 실측).
+     */
+    public boolean checkSimAux(String username) {
+        return isRateLimited("sim_aux", username, 6, 5);
+    }
 }

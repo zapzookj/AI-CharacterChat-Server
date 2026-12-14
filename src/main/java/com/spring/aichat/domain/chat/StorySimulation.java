@@ -169,6 +169,18 @@ public class StorySimulation {
     @Column(name = "parent_day")
     private Integer parentDay;
 
+    /** 갈라 낸 시점 본편의 로그 수 — 본편이 그 뒤 진행됐는지 가르는 지문(진행됐으면 '있었던 일로' 불가). */
+    @Column(name = "parent_log_count")
+    private Long parentLogCount;
+
+    /** '있었던 일로'를 고른 시점의 본편 날짜 — 하루 1회 판정은 이 값으로 센다(시작 날짜가 아니다). */
+    @Column(name = "canon_day")
+    private Integer canonDay;
+
+    /** '있었던 일로'의 로그를 본편에 다 붙였는가. CANON인데 false면 다음 조회 때 다시 붙인다. */
+    @Column(name = "canon_logs_appended", nullable = false)
+    private boolean canonLogsAppended = false;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -192,7 +204,8 @@ public class StorySimulation {
         String premiseText, String premiseForPrompt, String question, String answersJson, String bet,
         int maxTurns, boolean needsOpening, boolean canonEligible, String canonBlockedReason,
         String placeName, String specialId, boolean imagined,
-        String dialAxis, Integer dialFrom, Integer dialTo, String baselineStatsJson, Integer parentDay
+        String dialAxis, Integer dialFrom, Integer dialTo, String baselineStatsJson, Integer parentDay,
+        Long parentLogCount
     ) {}
 
     public static StorySimulation create(Spec s) {
@@ -227,6 +240,7 @@ public class StorySimulation {
         m.dialTo = s.dialTo();
         m.baselineStatsJson = s.baselineStatsJson();
         m.parentDay = s.parentDay();
+        m.parentLogCount = s.parentLogCount();
         return m;
     }
 
@@ -266,6 +280,20 @@ public class StorySimulation {
         this.resultDreamLine = cut(dreamLine, 500);
         this.statMovesJson = statMovesJson;
         this.endedAt = LocalDateTime.now();
+    }
+
+    /** 남기는 시점에 실제로 쓴 수치로 움직임을 다시 적는다(끝 정리 뒤 늦게 커밋된 턴이 있을 수 있다). */
+    public void updateStatMoves(String statMovesJson) {
+        this.statMovesJson = statMovesJson;
+    }
+
+    /** '있었던 일로' — 남기는 시점의 본편 날짜를 적는다(하루 1회 판정 기준). */
+    public void markCanonDay(Integer day) {
+        this.canonDay = day;
+    }
+
+    public void markCanonLogsAppended() {
+        this.canonLogsAppended = true;
     }
 
     /** ENDED에서만 — CANON | DREAM | DISCARDED. */

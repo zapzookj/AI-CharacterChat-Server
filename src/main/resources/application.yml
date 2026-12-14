@@ -201,6 +201,7 @@ story:
     model: ${STORY_SIM_MODEL:claude-haiku-5-5}
     call-timeout-ms: ${STORY_SIM_TIMEOUT_MS:20000}
     max-tokens: 1024
+    daily-start-limit: ${STORY_SIM_DAILY_START_LIMIT:30}   # 유저 1인당 하루 가정 시작 상한(넘으면 429 SIM_DAILY_LIMIT)
 
 # Fal.ai
 fal:

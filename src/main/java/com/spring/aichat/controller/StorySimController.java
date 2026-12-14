@@ -106,6 +106,7 @@ public class StorySimController {
 
     @PostMapping("/sims/{simId}/end")
     public SimView end(@PathVariable Long simId, Authentication authentication) {
+        throttle(authentication);
         return simulationService.end(simId, authentication.getName());
     }
 
@@ -114,9 +115,12 @@ public class StorySimController {
         return simulationService.resolve(simId, authentication.getName(), request != null ? request.how() : null);
     }
 
-    /** 보조 호출(Haiku)을 부르는 엔드포인트만 — 채팅 전송과 같은 속도 제한을 공유한다. */
+    /**
+     * 보조 호출(Haiku)을 부르는 엔드포인트만 — 시뮬레이터 전용 버킷(sim_aux, 6회/5초).
+     * ⚠ chat_send 버킷을 쓰지 마라: 지켜보기는 대역 직후 바로 턴을 보내므로 같은 버킷이면 턴이 429가 된다.
+     */
     private void throttle(Authentication authentication) {
-        if (rateLimiter.checkChatSend(authentication.getName())) {
+        if (rateLimiter.checkSimAux(authentication.getName())) {
             throw new RateLimitException("요청이 너무 빠릅니다.", 3);
         }
     }

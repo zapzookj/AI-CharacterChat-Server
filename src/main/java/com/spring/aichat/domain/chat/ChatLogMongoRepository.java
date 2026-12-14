@@ -126,6 +126,9 @@ public interface ChatLogMongoRepository extends MongoRepository<ChatLogDocument,
      */
     long countByRoomIdAndImportedFromRoomIdIsNull(Long roomId);
 
+    /** [docs/73] '있었던 일로' 로그가 본편에 이미 붙었는가 — 재시도 시 중복 편입 방지. */
+    boolean existsByRoomIdAndImportedFromRoomId(Long roomId, Long importedFromRoomId);
+
     /**
      * [docs/55 Carry-Over] 이식 로그를 제외한 역할별 로그 수 — 엔딩 자격 유예(이식 후 유저 10턴) 판정.
      * Covered by: idx_room_role_created

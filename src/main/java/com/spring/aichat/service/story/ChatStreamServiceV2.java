@@ -284,7 +284,8 @@ public class ChatStreamServiceV2 {
             //   [USER_ACTION]이 있으면 한 문자열로 합친다. 조립기·동결 오라클은 건드리지 않는다(섀도 대조 무영향).
             if (simRoom) {
                 systemActionInjection = com.spring.aichat.service.story.sim.SimulationTurnSupport.combine(
-                    simTurnSupport.turnInjection(simTurnSupport.requireAcceptsTurn(roomId)), systemActionInjection);
+                    simTurnSupport.turnInjection(simTurnSupport.requireAcceptsTurn(roomId),
+                        jpa.room().getEffectiveNickname(jpa.room().getUser())), systemActionInjection);
             }
 
             // ── 5. MongoDB USER 메시지 저장 ──
@@ -441,8 +442,9 @@ public class ChatStreamServiceV2 {
                 // [docs/73 §H-3] 가정 방의 첫 장면 — 로그 수가 아니라 needsOpening으로 판정한다(HERE 시작은 맥락 로그가
                 //   복사돼 있고 needsOpening=false라 열지 않는다). 어셈블러의 도입 지시(openingMode)는 쓰지 않는다 —
                 //   본편 도입이 아니라 '전제의 첫 장면'이므로 [SIMULATION] 블록이 그 지시를 대신한다. 무과금·턴 미계산.
+                String simUserName = room.getEffectiveNickname(room.getUser());
                 String simCue = simTurnSupport.findBySimRoom(roomId)
-                    .map(simTurnSupport::openingInjection).orElse(null);
+                    .map(s -> simTurnSupport.openingInjection(s, simUserName)).orElse(null);
                 if (simCue == null || !SIM_OPENING_IN_FLIGHT.add(roomId)) {
                     log.info("↩️ [V2-OPENING] sim skip — opening not needed or in flight | roomId={}", roomId);
                     try { emitter.complete(); } catch (Exception ignore) {}
@@ -925,7 +927,11 @@ public class ChatStreamServiceV2 {
             routingService.applyCharacterMovements(freshRoom, movements);
         }
         // (f) 캐릭터별 스탯 갱신 (응답 전체 단위)
-        applyHeroineStatChanges(freshRoom, sysUpdates, effectiveSecretMode, statDeltaSink);
+        //     [docs/73] 턴이 도는 사이 가정이 끝났으면(끝 정리가 먼저 커밋) 이 턴의 수치는 반영하지 않는다 —
+        //     끝 정리 결과·남기기 차이와 어긋나는 늦은 변화를 막는다.
+        if (!simRoom || simTurnSupport.isActive(roomId)) {
+            applyHeroineStatChanges(freshRoom, sysUpdates, effectiveSecretMode, statDeltaSink);
+        }
 
         // (g) 멀티 씬 화자별 갱신
         applyMultiSceneSpeakerUpdates(freshRoom, parsed.aiOutput());

@@ -122,10 +122,6 @@ public class HeroineMemorySummary {
         return m;
     }
 
-    /**
-     * [docs/55 Carry-Over] 자유 모드 요약을 히로인 시점으로 재서술해 이식한 행. turnNumber=0(스토리 시작 이전의 기억).
-     * {@code source_mode="SANDBOX_IMPORT"}로 출처를 남긴다(컬럼 길이 20 이내).
-     */
     /** [docs/73] 가정 방에 복사한 본편 기억. */
     public static final String SOURCE_SIM_COPY = "SIM_COPY";
     /** [docs/73 §B-5 꿈으로 남기기] 본편 히로인에게 남긴 꿈 한 줄. */
@@ -149,6 +145,10 @@ public class HeroineMemorySummary {
         return m;
     }
 
+    /**
+     * [docs/55 Carry-Over] 자유 모드 요약을 히로인 시점으로 재서술해 이식한 행. turnNumber=0(스토리 시작 이전의 기억).
+     * {@code source_mode="SANDBOX_IMPORT"}로 출처를 남긴다(컬럼 길이 20 이내).
+     */
     public static HeroineMemorySummary forSandboxImport(Long roomId, Long characterId, Long userId,
                                                         String summary) {
         HeroineMemorySummary m = new HeroineMemorySummary();

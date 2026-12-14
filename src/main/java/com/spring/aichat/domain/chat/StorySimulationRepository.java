@@ -25,7 +25,14 @@ public interface StorySimulationRepository extends JpaRepository<StorySimulation
 
     long countByParentRoomId(Long parentRoomId);
 
-    long countByParentRoomIdAndStatusAndParentDay(Long parentRoomId, String status, Integer parentDay);
+    /** 하루 1회 — 남기는 시점의 본편 날짜(canon_day)로 센다. */
+    long countByParentRoomIdAndStatusAndCanonDay(Long parentRoomId, String status, Integer canonDay);
+
+    /** 유저별 하루 시작 상한. */
+    long countByUserIdAndCreatedAtGreaterThanEqual(Long userId, java.time.LocalDateTime since);
+
+    /** 로그 편입이 끝나지 않은 '있었던 일로' — 조회 때 재시도. */
+    List<StorySimulation> findByParentRoomIdAndStatusAndCanonLogsAppendedFalse(Long parentRoomId, String status);
 
     /** 턴 TX-2·남기기에서 같은 행을 두 요청이 동시에 고치지 않게. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)

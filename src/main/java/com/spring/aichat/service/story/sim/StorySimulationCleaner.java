@@ -41,6 +41,8 @@ public class StorySimulationCleaner {
     private final StoryV2StateRepository storyV2StateRepository;
     private final ChatLogMongoRepository chatLogMongoRepository;
     private final RedisCacheService cacheService;
+    private final com.spring.aichat.domain.illustration.SceneIllustrationRepository sceneIllustrationRepository;
+    private final com.spring.aichat.service.tts.TtsService ttsService;
 
     /** @return 지운 가정 방 수 */
     public int purgeSimulationsOf(Long parentRoomId) {
@@ -59,6 +61,11 @@ public class StorySimulationCleaner {
             memoryService.clearMemories(simId);
             storyV2StateRepository.deleteByRoomId(simId);
             chatLogMongoRepository.deleteByRoomId(simId);
+            sceneIllustrationRepository.deleteByChatRoomId(simId);
+            // TTS — 본편 리셋과 같은 취소 훅(커밋 뒤 진행 중 작업 취소·환불·저장 객체 정리).
+            //   ⚠ tts_response_audio 행은 지우지 않는다: 취소 훅이 커밋 뒤 그 행을 잠그고 환불·클립 삭제를 하므로
+            //   여기서 지우면 환불과 저장 객체 정리가 통째로 빠진다. 행은 FK가 없어 남아도 방 삭제를 막지 않는다.
+            ttsService.cancelRoomAfterCommit(simId);
             cacheService.evictRoomOwner(simId);
             cacheService.evictRoomInfo(simId);
         }
